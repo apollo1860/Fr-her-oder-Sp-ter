@@ -13,16 +13,31 @@ const FirebaseNet = (() => {
 
   async function connect() {
     if (db) return;
-    firebase.initializeApp(FIREBASE_CONFIG);
+    const again = firebase.apps.length > 0; // zweiter Versuch nach einem Fehler
+    if (!again) firebase.initializeApp(FIREBASE_CONFIG);
     const auth = firebase.auth();
     const database = firebase.database();
-    if (FIREBASE_CONFIG.emulator) { // nur für Tests am eigenen Rechner
+    if (FIREBASE_CONFIG.emulator && !again) { // nur für Tests am eigenen Rechner
       auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true });
       database.useEmulator('127.0.0.1', 9000);
     }
-    uid = (await auth.signInAnonymously()).user.uid;
+    try {
+      uid = (await auth.signInAnonymously()).user.uid;
+    } catch (error) {
+      const off = /configuration-not-found|operation-not-allowed|admin-restricted/.test(error.code);
+      throw off ? problem('auth') : error;
+    }
     db = database;
   }
+
+  // Was in Firebase noch fehlt: 'auth' (Anmeldung), 'rules' (Regeln), 'database' (keine Antwort).
+  const problem = (missing) => Object.assign(new Error(`Firebase: ${missing}`), { missing });
+
+  // Ohne Datenbank würde Firebase endlos weiter versuchen.
+  const within = (promise) => Promise.race([
+    promise,
+    new Promise((_, reject) => { setTimeout(() => reject(problem('database')), 12000); }),
+  ]);
 
   const denied = (error) => /permission.denied/i.test(`${error.code} ${error.message}`);
 
@@ -32,22 +47,27 @@ const FirebaseNet = (() => {
       const code = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
       const time = firebase.database.ServerValue.TIMESTAMP;
       try {
-        await db.ref(`rooms/${code}`).set({
+        await within(db.ref(`rooms/${code}`).set({
           host: uid, created: time, state,
           players: { [uid]: { name, joined: Date.now(), online: true } },
-        });
+        }));
         return code;
       } catch (error) {
         if (!denied(error)) throw error;
       }
     }
-    throw new Error('Kein freier Code gefunden.');
+    throw problem('rules'); // so oft hintereinander belegt ist praktisch unmöglich
   }
 
   // Liefert false, wenn es das Spiel nicht (mehr) gibt.
   async function join(code, name) {
     const ref = db.ref(`rooms/${code}`);
-    const snapshot = await ref.get();
+    let snapshot;
+    try {
+      snapshot = await within(ref.once('value'));
+    } catch (error) {
+      throw denied(error) ? problem('rules') : error;
+    }
     if (!snapshot.child('state').exists()) return false;
     const me = snapshot.child(`players/${uid}`).val();
     await ref.child(`players/${uid}`).set({ name, joined: me?.joined ?? Date.now(), online: true });

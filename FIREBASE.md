@@ -1,10 +1,12 @@
 # Firebase einrichten
 
-Alles ist vorbereitet, es fehlt nur dein eigenes Firebase-Projekt. Das dauert etwa zehn Minuten und ist im Gratis-Tarif „Spark“ möglich. Eine Kreditkarte brauchst du nicht.
+Projekt `frueher-oder-spaeter` und Web-App gibt es schon, und die Daten stehen in `firebase-config.js`. Offen sind damit nur noch die **Schritte 2 bis 4**. Fehlt einer davon, sagt die App beim Erstellen eines Spiels, welcher.
+
+Die ganze Einrichtung, falls du einmal ein neues Projekt brauchst: Sie dauert etwa zehn Minuten und ist im Gratis-Tarif „Spark“ möglich. Eine Kreditkarte brauchst du nicht.
 
 1. **Projekt anlegen:** Auf https://console.firebase.google.com ein neues Projekt erstellen. Google Analytics kannst du abwählen.
 2. **Anmeldung einschalten:** Unter *Authentication* auf *Jetzt starten*, dann bei *Anmeldemethode* die Methode **Anonym** aktivieren. Die Spieler merken davon nichts, sie brauchen kein Konto.
-3. **Datenbank anlegen:** Unter *Realtime Database* (nicht Firestore) eine Datenbank erstellen, Standort **Belgien (europe-west1)**, im *gesperrten Modus*.
+3. **Datenbank anlegen:** Unter *Realtime Database* (nicht Firestore) eine Datenbank erstellen, Standort **Belgien (europe-west1)**, im *gesperrten Modus*. Bei einem anderen Standort ändert sich die Adresse, dann `databaseURL` in `firebase-config.js` anpassen.
 4. **Regeln eintragen:** In der Realtime Database den Reiter *Regeln* öffnen, alles durch den Inhalt von [`database.rules.json`](database.rules.json) ersetzen und veröffentlichen. Ohne diesen Schritt kann niemand beitreten.
 5. **Web-App registrieren:** In den *Projekteinstellungen* unter *Meine Apps* eine Web-App (`</>`) hinzufügen. Firebase zeigt dir dann einen Block `firebaseConfig`.
 6. **Daten eintragen:** Diese Werte in [`firebase-config.js`](firebase-config.js) eintragen, wie dort im Beispiel. Achte darauf, dass `databaseURL` dabei ist. Du findest sie auch oben auf der Seite der Realtime Database.

@@ -27,6 +27,12 @@ function busy(on) {
   $('join').disabled = $('create').disabled = on;
 }
 
+const PROBLEMS = {
+  auth: 'In Firebase ist die anonyme Anmeldung noch nicht eingeschaltet (FIREBASE.md, Schritt 2).',
+  rules: 'In Firebase fehlen noch die Datenbankregeln (FIREBASE.md, Schritt 4).',
+  database: 'Der Spielserver antwortet nicht. Prüft euer Internet. Falls es noch nie ging, fehlt in Firebase die Realtime Database (FIREBASE.md, Schritt 3).',
+};
+
 async function enter(action) {
   busy(true);
   $('gate-message').textContent = '';
@@ -35,7 +41,7 @@ async function enter(action) {
     await action();
   } catch (error) {
     console.error(error);
-    gate('Keine Verbindung zum Spielserver. Prüft euer Internet und versucht es nochmal.');
+    gate(PROBLEMS[error.missing] || 'Keine Verbindung zum Spielserver. Prüft euer Internet und versucht es nochmal.');
   }
   busy(false);
 }
