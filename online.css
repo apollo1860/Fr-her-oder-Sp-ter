@@ -53,4 +53,4 @@ h2.small{font-size:19px;margin-bottom:10px}
 #play footer:not(:has(>:not([hidden]))){display:none}
 #play #verdict{margin:0;text-align:center;font-size:clamp(19px,5.4vw,26px)}
 #host-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px}
-#host-tools button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#host-tools button{min-height:44px;margin:0;padding:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px}
