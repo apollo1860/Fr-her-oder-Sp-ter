@@ -1,6 +1,6 @@
 # Firebase einrichten
 
-Projekt `frueher-oder-spaeter` und Web-App gibt es schon, und die Daten stehen in `firebase-config.js`. Offen sind damit nur noch die **Schritte 2 bis 4**. Fehlt einer davon, sagt die App beim Erstellen eines Spiels, welcher.
+**Alles ist eingerichtet**, Projekt `frueher-oder-spaeter`, die Daten stehen in `firebase-config.js`. Ändert sich `database.rules.json`, müssen die Regeln in Firebase neu veröffentlicht werden (Schritt 4). Bei „Anonym“ muss der Status *Aktiviert* sein, der Haken in der Anbieter-Auswahl genügt nicht.
 
 Die ganze Einrichtung, falls du einmal ein neues Projekt brauchst: Sie dauert etwa zehn Minuten und ist im Gratis-Tarif „Spark“ möglich. Eine Kreditkarte brauchst du nicht.
 
