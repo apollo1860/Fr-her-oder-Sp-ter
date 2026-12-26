@@ -19,7 +19,7 @@ Zwei Lieder hintereinander haben nie dasselbe Jahr. Schon gespielte Lieder komme
 
 Die Lieder stehen in `songs.js`, eine Zeile pro Lied: `Jahr|Interpret|Titel`. Es zählt das Jahr, in dem die Aufnahme zuerst erschienen ist.
 
-Neue Lieder funktionieren sofort, das Spiel sucht den 30-Sekunden-Ausschnitt dann live bei iTunes oder Deezer. Schneller geht es, wenn die Adressen fest eingetragen sind:
+Neue Lieder funktionieren sofort, das Spiel sucht den 30-Sekunden-Ausschnitt dann live bei Deezer oder iTunes. Schneller geht es, wenn die Adressen fest eingetragen sind:
 
 ```
 node tools/previews.mjs

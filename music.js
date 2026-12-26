@@ -1,5 +1,6 @@
 // Findet zu einem Lied einen 30-Sekunden-Ausschnitt.
-// Zuerst aus previews.js (falls erzeugt), sonst live bei iTunes und dann Deezer.
+// Zuerst aus previews.js (falls erzeugt), sonst live bei Deezer und dann iTunes.
+// (Auf iPhones leitet Apple die iTunes-Suche in die Musik-App um, dort hilft nur Deezer.)
 // Beide Dienste erlauben Browser-Zugriff ohne Schlüssel nur zuverlässig per JSONP.
 function jsonp(url, param = 'callback', timeout = 8000) {
   return new Promise((resolve, reject) => {
@@ -66,7 +67,7 @@ const createMusic = (request) => {
   // Liefert {preview, cover}, null (Lied nicht gefunden) oder wirft (kein Netz).
   async function search(song) {
     let failures = 0;
-    for (const source of [itunes, deezer]) {
+    for (const source of [deezer, itunes]) {
       try {
         const hit = await source(song);
         if (hit) return { preview: hit.preview, cover: hit.cover };

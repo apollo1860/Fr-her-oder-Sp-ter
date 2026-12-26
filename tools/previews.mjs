@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url);
 const load = (file, name) => new Function('window', `${readFileSync(new URL(file, root), 'utf8')};return ${name}`)({});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Apple erlaubt etwa 20 Suchen pro Minute.
+// Apple drosselt ab etwa 20 Suchen pro Minute, dann wartet das Skript.
 const PAUSE = 3000;
 
 let results = [];
@@ -17,8 +17,8 @@ async function request(url) {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url).catch(() => null);
     if (response?.ok) return response.json().then((data) => { results = data.results; return data; });
-    if (attempt === 5) throw new Error(`iTunes antwortet nicht (${response?.status ?? 'kein Netz'})`);
-    await sleep(attempt * 20000);
+    if (attempt === 12) throw new Error(`iTunes antwortet nicht (${response?.status ?? 'kein Netz'})`);
+    await sleep(30000);
   }
 }
 
