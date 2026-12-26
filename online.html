@@ -27,16 +27,18 @@
     <button class="big" id="join">Beitreten</button>
   </form>
   <button type="button" id="create" class="big second">Neues Spiel erstellen</button>
+  <button type="button" id="solo" class="big ghost">Allein gegen Bots spielen</button>
   <a href="index.html">Lieder nur an einem Handy spielen</a>
 </section>
 
 <section id="lobby" class="screen sheet" hidden>
-  <div class="bar"><p>Euer Code</p><button type="button" class="leave">Verlassen</button></div>
+  <div class="bar"><p id="lobby-title">Euer Code</p><button type="button" class="leave">Verlassen</button></div>
   <p id="lobby-code"></p>
   <button type="button" id="invite" class="big second">Freunde einladen</button>
   <div>
     <h2 class="small">Dabei</h2>
     <ul id="lobby-players"></ul>
+    <button type="button" id="add-bot">Bot dazuholen</button>
   </div>
   <p id="lobby-wait"></p>
   <form id="host-form">

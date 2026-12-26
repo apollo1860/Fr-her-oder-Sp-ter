@@ -51,7 +51,7 @@ async function join(code, name) {
 
 function open(code, name) {
   session = { code, name };
-  store.set('online', session);
+  if (!Net.local) store.set('online', session);
   store.set('name', name);
   Net.watch(code, update);
   keepAwake();
@@ -66,14 +66,35 @@ $('join-form').onsubmit = (e) => {
   if (!name) { $('gate-message').textContent = 'Wie heißt du?'; return; }
   if (!/^\d{4}$/.test(code)) { $('gate-message').textContent = 'Der Code hat vier Ziffern.'; return; }
   unlockAudio(audio);
+  Net = FirebaseNet;
   enter(() => join(code, name));
 };
 
 $('create').onclick = () => {
   const name = $('name').value.trim();
   if (!name) { $('gate-message').textContent = 'Wie heißt du?'; $('name').focus(); return; }
+  Net = FirebaseNet;
   enter(async () => open(await Net.create(name, Rules.newGame('line')), name));
 };
+
+$('solo').onclick = async () => {
+  const name = $('name').value.trim() || 'Du';
+  Net = LocalNet;
+  open(await Net.create(name, Rules.newGame('line')), name);
+  addBot();
+  addBot();
+};
+
+/* ---------- Bots ---------- */
+
+const BOT_NAMES = ['Bot Berta', 'Bot Kalle', 'Bot Uschi', 'Bot Günni', 'Bot Moni'];
+
+function addBot() {
+  const taken = Object.values(data.players).map((p) => p.name);
+  const name = BOT_NAMES.find((n) => !taken.includes(n));
+  if (name) Net.setBot(`bot${BOT_NAMES.indexOf(name)}`, { name, joined: Date.now() + taken.length, online: true, bot: true });
+}
+$('add-bot').onclick = addBot;
 
 for (const button of document.querySelectorAll('.leave')) {
   button.onclick = async () => {
@@ -102,6 +123,7 @@ const host = (() => {
   let loading = 0;   // Runde, für die gerade ein Lied gesucht wird
   let revealed = 0;  // Runde, die schon aufgedeckt wurde
   let retried = false;
+  let botRound = 0;  // Runde, für die die Bots schon nachdenken
 
   const lists = () => store.get('lists', ['int', 'de']);
   const getDeck = () => (deck ||= createDeck(lists()));
@@ -124,8 +146,9 @@ const host = (() => {
     deck = null;
     upcoming = null;
     revealed = 0;
+    botRound = 0;
     unlockAudio(audio);
-    nextRound(Rules.newGame(mode));
+    nextRound(Rules.newGame(mode, data.state.round));
   }
 
   function nextRound(state = data.state) {
@@ -189,6 +212,24 @@ const host = (() => {
     Net.setState({ ...data.state, phase: 'lobby' });
   }
 
+  // Bots hören kurz zu und liegen in etwa zwei von drei Fällen richtig.
+  function wakeBots() {
+    const { state, players } = data;
+    if (botRound === state.round) return;
+    botRound = state.round;
+    const line = Rules.lineOf(state);
+    const slots = [...line, null].map((_, slot) => slot);
+    for (const id of Rules.guessers(state, players).filter((p) => players[p]?.bot)) {
+      const wantRight = Math.random() < 0.65;
+      const options = slots.filter((slot) => Rules.fits(line, slot, secret.song.year) === wantRight);
+      const slot = options[Math.floor(Math.random() * options.length)] ?? 0;
+      setTimeout(() => {
+        const now = data?.state;
+        if (now?.phase === 'guess' && now.round === state.round && data.players[id]) Net.answer(state.round, slot, id);
+      }, 2500 + Math.random() * 3000);
+    }
+  }
+
   // Läuft bei jeder Änderung im Raum.
   function check() {
     const { state, players, answers } = data;
@@ -199,6 +240,7 @@ const host = (() => {
     } else if (state.ready) {
       if (!audio.src) audio.src = secret.song.preview;
       if (Rules.complete(state, players, answers)) reveal();
+      else wakeBots();
     }
   }
 
@@ -235,7 +277,7 @@ $('skip').onclick = () => host.skip();
 $('host-form').onsubmit = (e) => {
   e.preventDefault();
   const lists = [...document.getElementsByName('list')].filter((i) => i.checked).map((i) => i.value);
-  const error = Rules.online(data.players).length < 2 ? 'Wartet, bis mindestens zwei dabei sind.'
+  const error = Rules.online(data.players).length < 2 ? 'Es müssen mindestens zwei mitspielen. Du kannst auch einen Bot dazuholen.'
     : !lists.length ? 'Wähle mindestens eine Musikliste aus.' : '';
   $('host-error').textContent = error;
   if (error) return;
@@ -278,15 +320,26 @@ function render() {
 
 function renderLobby() {
   const { state, players } = data;
+  $('lobby-title').textContent = Net.local ? 'Allein gegen Bots' : 'Euer Code';
+  $('lobby-code').hidden = $('invite').hidden = !!Net.local;
   $('lobby-code').textContent = session.code;
+  $('add-bot').hidden = !isHost() || Object.values(players || {}).filter((p) => p.bot).length >= BOT_NAMES.length;
   $('lobby-players').replaceChildren(...Rules.byJoined(players).map((id) => {
     const li = document.createElement('li');
     const stat = state.stats?.[id];
     li.innerHTML = `<b></b> <span></span>${tally(stat?.sips || 0)}`;
     li.classList.toggle('away', !players[id].online);
-    li.children[0].textContent = players[id].name + (id === data.host ? ' (Gastgeber)' : '');
+    li.children[0].textContent = players[id].name + (id === data.host && !Net.local ? ' (Gastgeber)' : '');
     li.children[1].textContent = !players[id].online ? 'gerade nicht da'
       : stat ? `${sips(stat.sips)}, ${stat.right} von ${stat.total} richtig` : '';
+    if (players[id].bot && isHost()) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Entfernen';
+      remove.setAttribute('aria-label', `${players[id].name} entfernen`);
+      remove.onclick = () => Net.setBot(id, null);
+      li.append(remove);
+    }
     return li;
   }));
   $('host-form').hidden = !isHost();
@@ -427,7 +480,7 @@ if (/^\d{4}$/.test(invited || '')) $('code').value = invited;
 
 if (!FIREBASE_CONFIG) {
   busy(true);
-  $('gate-message').textContent = 'Die Online-Version ist noch nicht eingerichtet. An einem Handy könnt ihr schon spielen.';
+  $('gate-message').textContent = 'Spiele mit Code gehen erst, wenn Firebase eingerichtet ist. Allein gegen Bots kannst du schon spielen.';
 } else if (session && (!invited || invited === session.code)) {
   enter(() => join(session.code, session.name));
 }

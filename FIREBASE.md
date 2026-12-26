@@ -9,7 +9,7 @@ Alles ist vorbereitet, es fehlt nur dein eigenes Firebase-Projekt. Das dauert et
 5. **Web-App registrieren:** In den *Projekteinstellungen* unter *Meine Apps* eine Web-App (`</>`) hinzufügen. Firebase zeigt dir dann einen Block `firebaseConfig`.
 6. **Daten eintragen:** Diese Werte in [`firebase-config.js`](firebase-config.js) eintragen, wie dort im Beispiel. Achte darauf, dass `databaseURL` dabei ist. Du findest sie auch oben auf der Seite der Realtime Database.
 
-Danach erscheint auf der Startseite der Knopf „Jeder am eigenen Handy“.
+Danach funktionieren „Neues Spiel erstellen“ und „Beitreten“ in der Online-Version. „Allein gegen Bots spielen“ geht auch ohne Firebase.
 
 Die Werte aus `firebaseConfig` dürfen öffentlich im Repo stehen, sie sind keine Passwörter. Geschützt wird die Datenbank durch die Regeln aus Schritt 4.
 

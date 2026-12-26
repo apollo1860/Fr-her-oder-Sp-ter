@@ -50,7 +50,7 @@ test('line: eigene Reihen, nur Richtiges bleibt, 10 Lieder gewinnen', () => {
 
 test('all: alle tippen gleichzeitig, wer nicht tippt, trinkt', () => {
   let s = Rules.startRound(Rules.newGame('all'), players, () => card(1980));
-  const old = { c: { round: 0, slot: 1 } };
+  const old = { c: { round: s.round - 1, slot: 1 } };
   assert.equal(Rules.complete(s, players, { ...say(s, { a: 1, b: 0 }), ...old }), false);
   assert.equal(Rules.complete(s, players, say(s, { a: 1, b: 0, c: 1 })), true);
   assert.equal(Rules.complete(s, { ...players, c: { joined: 3, online: false } }, say(s, { a: 1, b: 0 })), true);

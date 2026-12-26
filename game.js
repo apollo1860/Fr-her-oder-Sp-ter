@@ -276,6 +276,5 @@ $('quit').onclick = () => {
 $('continue').onclick = () => begin(state);
 $('again').onclick = () => { renderSetup(); show('setup'); };
 
-$('online').hidden = !FIREBASE_CONFIG;
 renderSetup();
 }

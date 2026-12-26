@@ -4,6 +4,7 @@ h1.plain{position:static;display:block;margin-top:20px;text-align:left;font-size
 h2.small{font-size:19px;margin-bottom:10px}
 .sheet a{color:inherit;text-align:center;padding:10px;text-underline-offset:3px}
 .second{background:var(--late);color:#fff}
+.ghost{background:none;box-shadow:inset 0 0 0 2px var(--cream);color:var(--cream)}
 .big:disabled{opacity:.5;cursor:default}
 .leave{min-height:44px;text-decoration:underline;text-underline-offset:3px}
 
@@ -20,6 +21,11 @@ h2.small{font-size:19px;margin-bottom:10px}
 #lobby-players b,#lobby-players span{display:block}
 #lobby-players b{overflow-wrap:anywhere}
 #lobby-players svg{display:block;height:26px;width:auto;max-width:100%;margin-top:8px}
+#lobby-players li{position:relative}
+#lobby-players li:has(button){padding-right:110px}
+#lobby-players button,#add-bot{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#lobby-players button{position:absolute;right:18px;top:4px}
+#add-bot{margin-top:6px}
 #lobby-players .away{opacity:.55}
 
 /* Spiel: die Reihe läuft von früher (oben, orange) nach später (unten, blau) */

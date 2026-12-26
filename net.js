@@ -3,9 +3,9 @@
 // rooms/{code}
 //   host, created
 //   state             schreibt nur der Gastgeber
-//   players/{uid}     { name, joined, online }, schreibt jeder für sich
+//   players/{uid}     { name, joined, online }, schreibt jeder für sich (Bots der Gastgeber)
 //   answers/{uid}     { round, slot }, schreibt jeder für sich
-const Net = (() => {
+const FirebaseNet = (() => {
   let db = null;
   let room = null;
   let uid = null;
@@ -91,6 +91,40 @@ const Net = (() => {
     connect, create, join, watch, leave, close,
     get uid() { return uid; },
     setState: (state) => room.child('state').set(state),
-    answer: (round, slot) => room.child(`answers/${uid}`).set({ round, slot }),
+    setBot: (id, player) => room.child(`players/${id}`).set(player), // null entfernt ihn
+    answer: (round, slot, id = uid) => room.child(`answers/${id}`).set({ round, slot }),
   };
 })();
+
+// Dasselbe ohne Server: ein Raum nur auf diesem Gerät, um allein mit Bots zu spielen.
+const LocalNet = (() => {
+  const uid = 'ich';
+  let room = null;
+  let callback = () => {};
+
+  // Kopie wie aus der Datenbank, damit niemand versehentlich den Raum selbst ändert.
+  const emit = () => callback(room && JSON.parse(JSON.stringify(room)));
+  const put = async (key, id, value) => {
+    if (!room) return;
+    const { [id]: old, ...rest } = room[key];
+    room[key] = value ? { ...rest, [id]: value } : rest;
+    emit();
+  };
+
+  return {
+    local: true,
+    uid,
+    connect: async () => {},
+    create: async (name, state) => {
+      room = { host: uid, state, players: { [uid]: { name, joined: 0, online: true } }, answers: {} };
+      return 'solo';
+    },
+    watch: (code, fn) => { callback = fn; emit(); },
+    close: async () => { callback = () => {}; room = null; },
+    setState: async (state) => { if (room) { room.state = state; emit(); } },
+    setBot: (id, player) => put('players', id, player),
+    answer: (round, slot, id = uid) => put('answers', id, { round, slot }),
+  };
+})();
+
+let Net = FirebaseNet;

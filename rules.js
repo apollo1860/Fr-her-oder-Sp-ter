@@ -38,7 +38,8 @@ const Rules = (() => {
   const complete = (state, players, answers) =>
     guessers(state, players).every((id) => answerOf(state, answers, id) !== null);
 
-  const newGame = (mode) => ({ mode, phase: 'lobby', round: 0, pot: 1, lines: {}, stats: {} });
+  // round zählt über Spiele hinweg weiter, sonst gälten Tipps aus dem vorigen Spiel erneut.
+  const newGame = (mode, round = Math.floor(Date.now() / 1000)) => ({ mode, phase: 'lobby', round, pot: 1, lines: {}, stats: {} });
 
   // drawCard() liefert ein Lied, das offen ausgelegt wird.
   function startRound(state, players, drawCard) {
