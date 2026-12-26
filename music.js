@@ -1,5 +1,5 @@
 // Findet zu einem Lied einen 30-Sekunden-Ausschnitt.
-// Zuerst aus previews.js (falls erzeugt), sonst live bei Deezer und dann iTunes.
+// Normalerweise live bei Deezer, Ersatz ist iTunes. Was Deezer nicht hat, steht in previews.js.
 // (Auf iPhones leitet Apple die iTunes-Suche in die Musik-App um, dort hilft nur Deezer.)
 // Beide Dienste erlauben Browser-Zugriff ohne Schlüssel nur zuverlässig per JSONP.
 function jsonp(url, param = 'callback', timeout = 8000) {
