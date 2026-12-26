@@ -1694,7 +1694,7 @@ const SONG_LISTS = {
 1984|Die Ärzte|Zu spät
 1985|Falco|Rock Me Amadeus
 1985|Münchener Freiheit|Ohne dich
-1985|Erste Allgemeine Verunsicherung|Ba-Ba-Banküberfall
+1985|EAV|Ba-Ba-Banküberfall
 1985|Falco|Jeanny
 1985|Falco|Vienna Calling
 1985|Erste Allgemeine Verunsicherung|Märchenprinz
@@ -1737,14 +1737,11 @@ const SONG_LISTS = {
 1995|Fettes Brot|Nordisch by Nature
 1995|Die Ärzte|Schunder-Song
 1995|Rammstein|Du riechst so gut
-1995|Tic Tac Toe|Ich find' dich scheiße
 1996|Fettes Brot|Jein
-1996|Tic Tac Toe|Verpiss dich
 1996|Die Toten Hosen|Zehn kleine Jägermeister
 1996|Blümchen|Boomerang
 1997|Rammstein|Engel
 1997|Rammstein|Du hast
-1997|Tic Tac Toe|Warum?
 1997|Freundeskreis|A-N-N-A
 1997|Sabrina Setlur|Du liebst mich nicht
 1997|Thomas D|Rückenwind
@@ -1935,7 +1932,6 @@ const SONG_LISTS = {
 2019|Juju|Vermissen
 2019|Rammstein|Deutschland
 2019|Rammstein|Ausländer
-2019|LEA|110
 2019|Seeed|Ticket
 2019|Johannes Oerding|An guten Tagen
 2019|Sido|Tausend Tattoos
