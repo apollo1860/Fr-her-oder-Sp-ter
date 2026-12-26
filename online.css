@@ -49,11 +49,11 @@ h2.small{font-size:19px;margin-bottom:10px}
 .gap:disabled{cursor:default}
 .gap:disabled:not([aria-pressed=true]){opacity:.55}
 
-#play[data-mode=guess] #line{background:linear-gradient(var(--early) 50%,var(--late) 50%)}
-#play[data-mode=guess] .gap{flex:1;margin:0;background:none;opacity:1;border-radius:20px;color:#fff;font:900 clamp(34px,11vw,64px)/1 var(--display)}
-#play[data-mode=guess] .gap:first-child{color:var(--vinyl)}
-#play[data-mode=guess] .gap[aria-pressed=true]{background:#fff;color:var(--plum)}
-#play[data-mode=guess][data-phase=guess] .card b{font-size:38px}
+#play[data-view=two] #line{background:linear-gradient(var(--early) 50%,var(--late) 50%)}
+#play[data-view=two] .gap{flex:1;margin:0;background:none;opacity:1;border-radius:20px;color:#fff;font:900 clamp(34px,11vw,64px)/1 var(--display)}
+#play[data-view=two] .gap:first-child{color:var(--vinyl)}
+#play[data-view=two] .gap[aria-pressed=true]{background:#fff;color:var(--plum)}
+#play[data-view=two][data-phase=guess] .card b{font-size:38px}
 
 #play footer{flex:none;display:grid;gap:10px;width:100%;max-width:632px;margin:auto;padding:12px 16px max(14px,env(safe-area-inset-bottom))}
 #play footer:not(:has(>:not([hidden]))){display:none}

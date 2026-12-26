@@ -1,9 +1,10 @@
 // Spielregeln der Online-Version, ohne Netz und ohne Anzeige.
-// Alle drei Spielarten sind dasselbe Prinzip: ein Lied an die richtige Stelle einer
+// Alle Spielarten sind dasselbe Prinzip: ein Lied an die richtige Stelle einer
 // nach Jahren sortierten Reihe legen. „Früher oder später“ ist eine Reihe mit einem Lied.
-//   line   jeder hat eine eigene Reihe, einer nach dem anderen ist dran
-//   guess  eine gemeinsame Reihe aus dem Lied davor, einer nach dem anderen ist dran
-//   all    eine gemeinsame Reihe, alle legen gleichzeitig dasselbe Lied
+//   line      jeder hat eine eigene Reihe, einer nach dem anderen ist dran
+//   guess     eine gemeinsame Reihe aus dem Lied davor, einer nach dem anderen ist dran
+//   guessall  wie guess, aber alle tippen gleichzeitig (ohne Topf)
+//   all       eine gemeinsame Reihe, alle legen gleichzeitig dasselbe Lied
 const Rules = (() => {
   const GOAL = 10; // so viele Lieder braucht eine Reihe
 
@@ -15,6 +16,9 @@ const Rules = (() => {
     const at = line.findIndex((c) => c.year > card.year);
     return at < 0 ? [...line, card] : [...line.slice(0, at), card, ...line.slice(at)];
   };
+
+  const together = (mode) => mode === 'all' || mode === 'guessall'; // alle tippen zugleich
+  const single = (mode) => mode === 'guess' || mode === 'guessall';  // nur früher oder später
 
   const lineKey = (state) => (state.mode === 'line' ? state.turn : 'shared');
   const lineOf = (state) => state.lines?.[lineKey(state)] || [];
@@ -31,7 +35,7 @@ const Rules = (() => {
   }
 
   // Wer in dieser Runde tippen muss.
-  const guessers = (state, players) => (state.mode === 'all' ? online(players) : [state.turn]);
+  const guessers = (state, players) => (together(state.mode) ? online(players) : [state.turn]);
 
   const answerOf = (state, answers, id) => (answers?.[id]?.round === state.round ? answers[id].slot : null);
 
@@ -45,7 +49,7 @@ const Rules = (() => {
   function startRound(state, players, drawCard) {
     const next = { ...state, phase: 'guess', ready: false, round: state.round + 1, lines: { ...state.lines } };
     for (const key of ['show', 'card', 'drinks', 'winner', 'restart']) delete next[key];
-    if (state.mode !== 'all') next.turn = nextTurn(players, state.turn);
+    if (!together(state.mode)) next.turn = nextTurn(players, state.turn);
     const key = lineKey(next);
     if (!next.lines[key]?.length) next.lines[key] = [drawCard()];
     return next;
@@ -65,8 +69,8 @@ const Rules = (() => {
       if (!right) { next.drinks[id] = drink; allRight = false; }
     }
     next.show = insert(line, { ...card, fresh: true });
-    if (state.mode === 'guess') {
-      next.pot = allRight ? state.pot + 1 : 1;
+    if (single(state.mode)) {
+      if (state.mode === 'guess') next.pot = allRight ? state.pot + 1 : 1;
       next.lines.shared = [card];
     } else if (state.mode === 'all') {
       const longer = insert(line, card);
@@ -79,5 +83,5 @@ const Rules = (() => {
     return next;
   }
 
-  return { GOAL, fits, insert, lineOf, online, byJoined, nextTurn, guessers, answerOf, complete, newGame, startRound, resolve };
+  return { GOAL, together, single, fits, insert, lineOf, online, byJoined, nextTurn, guessers, answerOf, complete, newGame, startRound, resolve };
 })();

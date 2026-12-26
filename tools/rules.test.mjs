@@ -60,3 +60,13 @@ test('all: alle tippen gleichzeitig, wer nicht tippt, trinkt', () => {
   s = Rules.resolve(s, players, {}, card(10));
   assert.deepEqual([s.restart, years(s.lines.shared), s.show.length], [true, [10], 10]);
 });
+
+test('guessall: alle vergleichen mit dem Lied davor, jeder Fehler ein Schluck', () => {
+  let s = Rules.startRound(Rules.newGame('guessall'), players, () => card(1980));
+  assert.equal(Rules.complete(s, players, say(s, { a: 1, b: 0 })), false);
+  s = Rules.resolve(s, players, say(s, { a: 1, b: 0 }), card(1990));
+  assert.deepEqual([s.drinks, years(s.lines.shared), s.turn, s.pot], [{ b: 1, c: 1 }, [1990], undefined, 1]);
+  s = Rules.startRound(s, players, () => assert.fail());
+  s = Rules.resolve(s, players, say(s, { a: 0, b: 0, c: 0 }), card(1985));
+  assert.deepEqual([s.drinks, years(s.lines.shared)], [{}, [1985]]);
+});

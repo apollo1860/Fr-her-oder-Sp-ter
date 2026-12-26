@@ -144,7 +144,7 @@ const host = (() => {
 
   function options(state) {
     const line = Rules.lineOf(state);
-    if (state.mode === 'guess') return { previous: line[0] };
+    if (Rules.single(state.mode)) return { previous: line[0] };
     return state.mode === 'all' ? { avoidYears: line.map((c) => c.year) } : {};
   }
 
@@ -361,10 +361,10 @@ function renderPlay() {
   const canPick = guessing && !!state.ready && mine && answered === null;
   if (picked?.round !== state.round) picked = null;
 
-  $('play').dataset.mode = state.mode;
+  $('play').dataset.view = Rules.single(state.mode) ? 'two' : 'line';
   $('play').dataset.phase = state.phase;
   $('who').textContent = !guessing ? 'Auflösung'
-    : state.mode === 'all' ? 'Alle sortieren ein'
+    : Rules.together(state.mode) ? (state.mode === 'all' ? 'Alle sortieren ein' : 'Alle tippen')
     : mine ? 'Du bist dran' : `${nameOf(state.turn)} ist dran`;
   $('record').hidden = !isHost();
   $('info').innerHTML = info(state, players, answers, guessing, mine, answered);
@@ -380,7 +380,7 @@ function renderPlay() {
   $('host-tools').hidden = !guessing || !isHost();
   $('other-song').textContent = host.failed ? 'Nochmal versuchen' : 'Anderes Lied';
   $('end-round').hidden = !state.ready;
-  $('skip').hidden = !state.ready || state.mode === 'all';
+  $('skip').hidden = !state.ready || Rules.together(state.mode);
 
   if (state.phase === 'result' && state.drinks?.[me] && buzzed !== state.round) {
     buzzed = state.round;
@@ -398,7 +398,7 @@ function info(state, players, answers, guessing, mine, answered) {
   }
   if (isHost() && host.failed && !state.ready) return 'Keine Musik gefunden. Prüfe dein Internet.';
   if (!state.ready) return 'Lied wird gesucht …';
-  if (state.mode === 'all' && answered !== null) {
+  if (Rules.together(state.mode) && answered !== null) {
     const waiting = Rules.guessers(state, players).filter((id) => Rules.answerOf(state, answers, id) === null);
     return safe(`Warten auf ${names(waiting.map(nameOf))}`);
   }
@@ -408,7 +408,7 @@ function info(state, players, answers, guessing, mine, answered) {
     const count = `${Rules.lineOf(state).length} von ${Rules.GOAL} Liedern`;
     return mine ? `Wo gehört das Lied hin? Du hast ${count}.` : safe(`${nameOf(state.turn)} hat ${count}.`);
   }
-  return 'Hör zu: Wo gehört das Lied hin?';
+  return state.mode === 'all' ? 'Hör zu: Wo gehört das Lied hin?' : 'Hör zu: Früher oder später als das Lied davor?';
 }
 
 function verdict(state) {
@@ -416,7 +416,7 @@ function verdict(state) {
   const others = losers.filter((id) => id !== Net.uid).map(nameOf);
   if (state.winner) return state.winner === Net.uid ? 'Du hast gewonnen!' : `${nameOf(state.winner)} hat gewonnen!`;
   let text;
-  if (state.mode === 'all') {
+  if (Rules.together(state.mode)) {
     text = !losers.length ? 'Alle richtig, keiner trinkt!'
       : losers.includes(Net.uid) ? (others.length ? `Du trinkst einen Schluck, mit ${names(others)}.` : 'Du trinkst einen Schluck!')
       : `${names(others)} ${others.length === 1 ? 'trinkt' : 'trinken'} einen Schluck.`;
@@ -444,7 +444,7 @@ function drawLine(state, canPick, chosen) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'gap';
-    button.textContent = chosen === slot && state.mode !== 'guess' ? 'Hierhin'
+    button.textContent = chosen === slot && !Rules.single(state.mode) ? 'Hierhin'
       : slot === 0 ? 'Früher' : slot === cards.length ? 'Später' : 'Dazwischen';
     button.disabled = !canPick;
     button.setAttribute('aria-pressed', chosen === slot);
@@ -471,7 +471,7 @@ function drawLine(state, canPick, chosen) {
 
 function pick(slot) {
   const { round, mode } = data.state;
-  if (mode === 'guess') { Net.answer(round, slot); return; }
+  if (Rules.single(mode)) { Net.answer(round, slot); return; }
   picked = { round, slot };
   render();
 }

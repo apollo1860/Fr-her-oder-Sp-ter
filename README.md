@@ -16,8 +16,9 @@ Zwei Lieder hintereinander haben nie dasselbe Jahr. Schon gespielte Lieder komme
 In der Online-Version (`online.html`) erstellt einer ein Spiel, die anderen treten mit einem vierstelligen Code bei. Die Musik läuft beim Gastgeber. Zur Wahl stehen:
 
 - **Eigene Reihe:** Reihum sortiert jeder ein Lied in seine eigene Jahresreihe ein. Wer falsch liegt, trinkt. Wer zuerst 10 Lieder hat, gewinnt.
-- **Früher oder später:** Reihum tippt einer, ob das Lied früher oder später als das davor erschien, mit Topf wie oben.
-- **Alle gleichzeitig:** Alle sortieren dasselbe Lied in eine gemeinsame Reihe ein. Jeder, der falsch liegt, trinkt.
+- **Früher oder später, reihum:** Reihum tippt einer, ob das Lied früher oder später als das davor erschien, mit Topf wie oben.
+- **Früher oder später, alle gleichzeitig:** Alle tippen beim selben Lied, ob es früher oder später als das davor erschien. Jeder, der falsch liegt, trinkt.
+- **Gemeinsame Reihe, alle gleichzeitig:** Alle sortieren dasselbe Lied in eine gemeinsame Reihe ein. Jeder, der falsch liegt, trinkt.
 
 Zum Ausprobieren gibt es „Allein gegen Bots spielen“, das läuft ganz ohne Firebase. In echten Runden kann der Gastgeber in der Lobby ebenfalls Bots dazuholen.
 
