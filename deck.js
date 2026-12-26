@@ -8,6 +8,18 @@ const store = {
   },
 };
 
+// Rap war früher Teil der anderen beiden Listen: gespeicherte Auswahlen einmalig ergänzen.
+if (!store.get('rap-list', false)) {
+  const add = (lists) => [...new Set([...lists, 'rap'])];
+  for (const key of ['setup', 'game']) {
+    const saved = store.get(key, null);
+    if (saved?.lists) store.set(key, { ...saved, lists: add(saved.lists) });
+  }
+  const lists = store.get('lists', null);
+  if (lists) store.set('lists', add(lists));
+  store.set('rap-list', true);
+}
+
 function createDeck(lists) {
   // Gespielte Lieder bleiben gemerkt, damit auch der nächste Abend neue bringt.
   let played = new Set(store.get('played', []));

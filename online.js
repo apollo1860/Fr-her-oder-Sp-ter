@@ -131,7 +131,7 @@ const host = (() => {
   let retried = false;
   let botRound = 0;  // Runde, für die die Bots schon nachdenken
 
-  const lists = () => store.get('lists', ['int', 'de']);
+  const lists = () => store.get('lists', ['int', 'de', 'rap']);
   const getDeck = () => (deck ||= createDeck(lists()));
   const toCard = ({ year, title, artist }) => ({ year, title, artist });
   const mySecret = () => secret?.code === session.code && secret.round === data.state.round;

@@ -1,6 +1,6 @@
 # Früher oder Später
 
-Ein Musik-Trinkspiel fürs Handy mit fast 2.000 Liedern von 1954 bis heute. Ein Lied läuft, und ihr schätzt, ob es **früher** oder **später** erschienen ist als das Lied davor. Verglichen wird immer nur mit dem direkten Vorgänger.
+Ein Musik-Trinkspiel fürs Handy mit über 2.200 Liedern von 1954 bis heute. Ein Lied läuft, und ihr schätzt, ob es **früher** oder **später** erschienen ist als das Lied davor. Verglichen wird immer nur mit dem direkten Vorgänger.
 
 ## Spielregeln
 
@@ -32,7 +32,7 @@ Dafür braucht es ein kostenloses Firebase-Projekt, siehe [FIREBASE.md](FIREBASE
 
 ## Lieder ändern
 
-Die Lieder stehen in `songs.js`, eine Zeile pro Lied: `Jahr|Interpret|Titel`. Es zählt das Jahr, in dem die Aufnahme zuerst erschienen ist.
+Die Lieder stehen in `songs.js`, eine Zeile pro Lied: `Jahr|Interpret|Titel`, aufgeteilt in International, Deutschsprachig und Rap. Es zählt das Jahr, in dem die Aufnahme zuerst erschienen ist.
 
 Neue Lieder funktionieren sofort: Das Spiel sucht den 30-Sekunden-Ausschnitt live bei Deezer. Ob alle Lieder gefunden werden, prüft dieses Skript. Was bei Deezer fehlt, holt es von iTunes und trägt es in `previews.js` ein:
 

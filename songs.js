@@ -33,6 +33,7 @@ const SONG_LISTS = {
 1959|Ray Charles|What'd I Say
 1959|Bobby Darin|Dream Lover
 1959|Bobby Darin|Mack the Knife
+1959|Rocco Granata|Marina
 1960|Chubby Checker|The Twist
 1960|Elvis Presley|It's Now or Never
 1960|Roy Orbison|Only the Lonely
@@ -145,6 +146,7 @@ const SONG_LISTS = {
 1969|The Jackson 5|I Want You Back
 1969|Shocking Blue|Venus
 1969|George Baker Selection|Little Green Bag
+1969|Norman Greenbaum|Spirit in the Sky
 1970|The Beatles|Let It Be
 1970|Black Sabbath|Paranoid
 1970|The Jackson 5|ABC
@@ -220,6 +222,7 @@ const SONG_LISTS = {
 1974|ABBA|Honey, Honey
 1974|Gloria Gaynor|Never Can Say Goodbye
 1974|Barry White|You're the First, the Last, My Everything
+1974|Terry Jacks|Seasons in the Sun
 1975|Queen|Bohemian Rhapsody
 1975|ABBA|Mamma Mia
 1975|Aerosmith|Walk This Way
@@ -281,6 +284,7 @@ const SONG_LISTS = {
 1977|Electric Light Orchestra|Mr. Blue Sky
 1977|Kansas|Dust in the Wind
 1977|Bonnie Tyler|It's a Heartache
+1977|Umberto Tozzi|Ti amo
 1978|Boney M.|Rasputin
 1978|Village People|Y.M.C.A.
 1978|Gloria Gaynor|I Will Survive
@@ -302,10 +306,10 @@ const SONG_LISTS = {
 1978|Kate Bush|Wuthering Heights
 1978|Village People|Macho Man
 1978|Sylvester|You Make Me Feel (Mighty Real)
+1978|Barry Manilow|Copacabana
 1979|ABBA|Gimme! Gimme! Gimme!
 1979|AC/DC|Highway to Hell
 1979|Pink Floyd|Another Brick in the Wall
-1979|The Sugarhill Gang|Rapper's Delight
 1979|The Buggles|Video Killed the Radio Star
 1979|KISS|I Was Made for Lovin' You
 1979|The Police|Message in a Bottle
@@ -333,6 +337,10 @@ const SONG_LISTS = {
 1979|The Cure|Boys Don't Cry
 1979|Bee Gees|Tragedy
 1979|Electric Light Orchestra|Don't Bring Me Down
+1979|Patrick Hernandez|Born to Be Alive
+1979|Ottawan|D.I.S.C.O.
+1979|Lipps, Inc.|Funkytown
+1979|Umberto Tozzi|Gloria
 1980|AC/DC|Back in Black
 1980|Queen|Another One Bites the Dust
 1980|Blondie|Call Me
@@ -375,6 +383,7 @@ const SONG_LISTS = {
 1981|Olivia Newton-John|Physical
 1981|Daryl Hall & John Oates|I Can't Go for That
 1981|Ricchi e Poveri|Sarà perché ti amo
+1981|Ottawan|Hands Up
 1982|Michael Jackson|Billie Jean
 1982|Toto|Africa
 1982|Survivor|Eye of the Tiger
@@ -391,7 +400,6 @@ const SONG_LISTS = {
 1982|Prince|1999
 1982|Duran Duran|Hungry Like the Wolf
 1982|Madness|Our House
-1982|Grandmaster Flash|The Message
 1982|Phil Collins|You Can't Hurry Love
 1982|Al Bano & Romina Power|Felicità
 1982|F.R. David|Words
@@ -426,6 +434,7 @@ const SONG_LISTS = {
 1983|Frankie Goes to Hollywood|Relax
 1983|Culture Club|Karma Chameleon
 1983|Righeira|Vamos a la playa
+1983|Toto Cutugno|L'italiano
 1984|Wham!|Wake Me Up Before You Go-Go
 1984|Wham!|Last Christmas
 1984|Alphaville|Forever Young
@@ -462,6 +471,7 @@ const SONG_LISTS = {
 1984|Sade|Smooth Operator
 1984|Band Aid|Do They Know It's Christmas?
 1984|Harold Faltermeyer|Axel F
+1984|Jennifer Rush|The Power of Love
 1985|a-ha|Take On Me
 1985|Simple Minds|Don't You (Forget About Me)
 1985|Modern Talking|Cheri, Cheri Lady
@@ -485,6 +495,7 @@ const SONG_LISTS = {
 1985|U.S.A. for Africa|We Are the World
 1985|Modern Talking|You Can Win If You Want
 1985|Duran Duran|A View to a Kill
+1985|Robert Palmer|Addicted to Love
 1986|Europe|The Final Countdown
 1986|Bon Jovi|Livin' on a Prayer
 1986|The Bangles|Walk Like an Egyptian
@@ -493,8 +504,6 @@ const SONG_LISTS = {
 1986|Madonna|La Isla Bonita
 1986|Madonna|Papa Don't Preach
 1986|Bon Jovi|You Give Love a Bad Name
-1986|Beastie Boys|Fight for Your Right
-1986|Run-D.M.C.|Walk This Way
 1986|Peter Gabriel|Sledgehammer
 1986|Modern Talking|Brother Louie
 1986|The Smiths|There Is a Light That Never Goes Out
@@ -512,6 +521,9 @@ const SONG_LISTS = {
 1986|Prince|Kiss
 1986|Status Quo|In the Army Now
 1986|The Communards|Don't Leave Me This Way
+1986|Cutting Crew|(I Just) Died in Your Arms
+1986|Crowded House|Don't Dream It's Over
+1986|John Farnham|You're the Voice
 1987|Rick Astley|Never Gonna Give You Up
 1987|Guns N' Roses|Sweet Child O' Mine
 1987|U2|With or Without You
@@ -547,6 +559,7 @@ const SONG_LISTS = {
 1987|George Harrison|Got My Mind Set on You
 1987|Eric Carmen|Hungry Eyes
 1987|Midnight Oil|Beds Are Burning
+1987|Heart|Alone
 1988|Bobby McFerrin|Don't Worry Be Happy
 1988|Tracy Chapman|Fast Car
 1988|The Proclaimers|I'm Gonna Be (500 Miles)
@@ -563,7 +576,6 @@ const SONG_LISTS = {
 1988|Neneh Cherry|Buffalo Stance
 1988|Fairground Attraction|Perfect
 1988|The Bangles|Eternal Flame
-1988|N.W.A.|Straight Outta Compton
 1988|Pixies|Where Is My Mind?
 1989|Madonna|Like a Prayer
 1989|Technotronic|Pump Up the Jam
@@ -587,8 +599,6 @@ const SONG_LISTS = {
 1989|Chris Isaak|Wicked Game
 1990|Depeche Mode|Enjoy the Silence
 1990|Sinéad O'Connor|Nothing Compares 2 U
-1990|MC Hammer|U Can't Touch This
-1990|Vanilla Ice|Ice Ice Baby
 1990|SNAP!|The Power
 1990|Scorpions|Wind of Change
 1990|AC/DC|Thunderstruck
@@ -632,7 +642,6 @@ const SONG_LISTS = {
 1991|Michael Jackson|Heal the World
 1991|Lenny Kravitz|It Ain't Over 'Til It's Over
 1991|Metallica|The Unforgiven
-1991|Naughty by Nature|O.P.P.
 1991|Simply Red|Stars
 1991|Army of Lovers|Crucified
 1991|Mr. Big|To Be with You
@@ -641,24 +650,20 @@ const SONG_LISTS = {
 1992|Dr. Alban|It's My Life
 1992|Ace of Base|All That She Wants
 1992|Rage Against the Machine|Killing in the Name
-1992|House of Pain|Jump Around
 1992|Radiohead|Creep
 1992|4 Non Blondes|What's Up?
 1992|R.E.M.|Everybody Hurts
 1992|R.E.M.|Man on the Moon
-1992|Dr. Dre|Nuthin' But a "G" Thang
 1992|Boyz II Men|End of the Road
 1992|Billy Ray Cyrus|Achy Breaky Heart
-1992|Sir Mix-A-Lot|Baby Got Back
 1992|Inner Circle|Sweat (A La La La La Long)
-1992|Kris Kross|Jump
 1992|Ace of Base|Happy Nation
 1992|Bon Jovi|Keep the Faith
 1992|Charles & Eddie|Would I Lie to You?
 1992|Captain Hollywood Project|More and More
 1992|Stereo MC's|Connected
 1992|The Cure|Friday I'm in Love
-1992|Ice Cube|It Was a Good Day
+1992|Dr. Alban|Sing Hallelujah
 1993|Haddaway|What Is Love
 1993|Culture Beat|Mr. Vain
 1993|2 Unlimited|No Limit
@@ -668,8 +673,6 @@ const SONG_LISTS = {
 1993|Ace of Base|The Sign
 1993|Aerosmith|Cryin'
 1993|Aerosmith|Crazy
-1993|Wu-Tang Clan|C.R.E.A.M.
-1993|Snoop Dogg|Gin and Juice
 1993|Mariah Carey|Hero
 1993|Bryan Adams|Please Forgive Me
 1993|Depeche Mode|I Feel You
@@ -677,26 +680,26 @@ const SONG_LISTS = {
 1993|Nirvana|Heart-Shaped Box
 1993|Pet Shop Boys|Go West
 1993|Take That|Pray
-1993|Cypress Hill|Insane in the Brain
 1993|The Smashing Pumpkins|Today
 1993|Urban Cookie Collective|The Key, the Secret
 1993|The Cranberries|Linger
 1993|Enigma|Return to Innocence
 1993|Beck|Loser
 1993|Crash Test Dummies|Mmm Mmm Mmm Mmm
+1993|Whigfield|Saturday Night
+1993|Real McCoy|Another Night
+1993|Haddaway|Life
 1994|The Cranberries|Zombie
 1994|Mariah Carey|All I Want for Christmas Is You
 1994|Rednex|Cotton Eye Joe
 1994|Bon Jovi|Always
 1994|Green Day|Basket Case
-1994|Warren G|Regulate
 1994|Oasis|Live Forever
 1994|Blur|Girls & Boys
 1994|Blur|Parklife
 1994|Soundgarden|Black Hole Sun
 1994|Ini Kamoze|Here Comes the Hotstepper
 1994|Seal|Kiss from a Rose
-1994|The Notorious B.I.G.|Juicy
 1994|Weezer|Buddy Holly
 1994|Portishead|Glory Box
 1994|The Offspring|Self Esteem
@@ -709,7 +712,13 @@ const SONG_LISTS = {
 1994|The Kelly Family|An Angel
 1994|E-Rotic|Max Don't Have Sex With Your Ex
 1994|Bruce Springsteen|Streets of Philadelphia
-1995|Coolio|Gangsta's Paradise
+1994|Ice MC|Think About the Way
+1994|Ice MC|It's a Rainy Day
+1994|DJ BoBo|Everybody
+1994|Mo-Do|Eins, zwei, Polizei
+1994|Magic Affair|Omen III
+1994|Scooter|Hyper Hyper
+1994|DJ BoBo|There Is a Party
 1995|Oasis|Wonderwall
 1995|Alanis Morissette|Ironic
 1995|No Doubt|Don't Speak
@@ -730,7 +739,6 @@ const SONG_LISTS = {
 1995|Scatman John|Scatman's World
 1995|Ace of Base|Beautiful Life
 1995|Björk|It's Oh So Quiet
-1995|2Pac|California Love
 1995|Garbage|Stupid Girl
 1995|Mariah Carey|Fantasy
 1995|La Bouche|Be My Lover
@@ -738,7 +746,6 @@ const SONG_LISTS = {
 1995|Fool's Garden|Lemon Tree
 1995|Joan Osborne|One of Us
 1996|Spice Girls|Wannabe
-1996|Fugees|Killing Me Softly With His Song
 1996|Toni Braxton|Un-Break My Heart
 1996|Mark Morrison|Return of the Mack
 1996|The Prodigy|Firestarter
@@ -753,7 +760,6 @@ const SONG_LISTS = {
 1996|George Michael|Fastlove
 1996|Rage Against the Machine|Bulls on Parade
 1996|Sublime|Santeria
-1996|Fugees|Ready or Not
 1996|Gala|Freed from Desire
 1996|Céline Dion|It's All Coming Back to Me Now
 1996|Metallica|Until It Sleeps
@@ -775,9 +781,6 @@ const SONG_LISTS = {
 1997|Radiohead|No Surprises
 1997|Blur|Song 2
 1997|Spice Girls|Spice Up Your Life
-1997|The Notorious B.I.G.|Hypnotize
-1997|Will Smith|Men in Black
-1997|Will Smith|Gettin' Jiggy Wit It
 1997|Savage Garden|Truly Madly Deeply
 1997|Smash Mouth|Walkin' on the Sun
 1997|Depeche Mode|It's No Good
@@ -792,6 +795,7 @@ const SONG_LISTS = {
 1997|Shania Twain|You're Still the One
 1997|Shania Twain|Man! I Feel Like a Woman!
 1997|White Town|Your Woman
+1997|Bellini|Samba de Janeiro
 1998|Cher|Believe
 1998|Britney Spears|...Baby One More Time
 1998|Goo Goo Dolls|Iris
@@ -806,21 +810,20 @@ const SONG_LISTS = {
 1998|Brandy|The Boy Is Mine
 1998|Semisonic|Closing Time
 1998|New Radicals|You Get What You Give
-1998|Beastie Boys|Intergalactic
 1998|Massive Attack|Teardrop
 1998|Emilia|Big Big World
 1998|Ace of Base|Cruel Summer
 1998|Placebo|Every You Every Me
-1998|JAY-Z|Hard Knock Life
 1998|Everlast|What It's Like
 1998|Korn|Freak on a Leash
-1998|Pras|Ghetto Supastar
 1998|The Cardigans|My Favourite Game
-1998|Lauryn Hill|Doo Wop (That Thing)
 1998|Fatboy Slim|The Rockafeller Skank
 1998|Fatboy Slim|Praise You
 1998|Eiffel 65|Blue (Da Ba Dee)
 1998|Liquido|Narcotic
+1998|Des'ree|Life
+1998|Vengaboys|Boom, Boom, Boom, Boom!!
+1998|Scooter|How Much Is the Fish?
 1999|TLC|No Scrubs
 1999|Lou Bega|Mambo No. 5
 1999|Backstreet Boys|I Want It That Way
@@ -829,7 +832,6 @@ const SONG_LISTS = {
 1999|Ricky Martin|Livin' la Vida Loca
 1999|Santana|Smooth
 1999|Bloodhound Gang|The Bad Touch
-1999|Dr. Dre|Still D.R.E.
 1999|Darude|Sandstorm
 1999|Britney Spears|Sometimes
 1999|Jennifer Lopez|If You Had My Love
@@ -842,7 +844,6 @@ const SONG_LISTS = {
 1999|Destiny's Child|Say My Name
 1999|Smash Mouth|All Star
 1999|Foo Fighters|Learn to Fly
-1999|Eminem|My Name Is
 1999|Rage Against the Machine|Guerrilla Radio
 1999|Sting|Desert Rose
 1999|Tom Jones|Sexbomb
@@ -853,9 +854,11 @@ const SONG_LISTS = {
 1999|HIM|Join Me in Death
 1999|Bomfunk MC's|Freestyler
 1999|Crazy Town|Butterfly
-1999|Dr. Dre|The Next Episode
+1999|Texas|Summer Son
+1999|Ronan Keating|When You Say Nothing at All
+1999|Zombie Nation|Kernkraft 400
+1999|Vengaboys|We're Going to Ibiza!
 2000|Linkin Park|In the End
-2000|Eminem|The Real Slim Shady
 2000|Bon Jovi|It's My Life
 2000|Britney Spears|Oops!... I Did It Again
 2000|*NSYNC|Bye Bye Bye
@@ -864,14 +867,12 @@ const SONG_LISTS = {
 2000|Wheatus|Teenage Dirtbag
 2000|Baha Men|Who Let the Dogs Out
 2000|Modjo|Lady (Hear Me Tonight)
-2000|Eminem|Stan
 2000|Madonna|Music
 2000|U2|Beautiful Day
 2000|Linkin Park|One Step Closer
 2000|Linkin Park|Crawling
 2000|Anastacia|I'm Outta Love
 2000|Reamonn|Supergirl
-2000|OutKast|Ms. Jackson
 2000|ATC|Around the World (La La La La La)
 2000|Papa Roach|Last Resort
 2000|Limp Bizkit|Rollin'
@@ -905,23 +906,20 @@ const SONG_LISTS = {
 2001|Mary J. Blige|Family Affair
 2001|Blue|All Rise
 2001|Destiny's Child|Bootylicious
-2001|Missy Elliott|Get Ur Freak On
 2001|System of a Down|Toxicity
 2001|Sum 41|Fat Lip
 2001|Jimmy Eat World|The Middle
 2001|Christina Aguilera|Lady Marmalade
-2001|Afroman|Because I Got High
 2001|Train|Drops of Jupiter
 2001|Basement Jaxx|Where's Your Head At
 2001|The Calling|Wherever You Will Go
 2001|P!nk|Just Like a Pill
+2001|No Angels|Daylight in Your Eyes
+2001|Hermes House Band|Country Roads
 2002|Las Ketchup|Aserejé
 2002|Avril Lavigne|Complicated
-2002|Eminem|Lose Yourself
-2002|Nelly|Hot in Herre
 2002|t.A.T.u.|All the Things She Said
 2002|Coldplay|The Scientist
-2002|Eminem|Without Me
 2002|Avril Lavigne|Sk8er Boi
 2002|Christina Aguilera|Dirrty
 2002|Christina Aguilera|Beautiful
@@ -934,7 +932,6 @@ const SONG_LISTS = {
 2002|Johnny Cash|Hurt
 2002|Vanessa Carlton|A Thousand Miles
 2002|Queens of the Stone Age|No One Knows
-2002|Nelly|Dilemma
 2002|Norah Jones|Don't Know Why
 2002|Foo Fighters|All My Life
 2002|Maroon 5|This Love
@@ -944,10 +941,10 @@ const SONG_LISTS = {
 2002|Atomic Kitten|The Tide Is High
 2002|Benny Benassi|Satisfaction
 2002|Junior Senior|Move Your Feet
+2002|Kate Ryan|Désenchantée
+2002|DJ BoBo|Chihuahua
 2003|The White Stripes|Seven Nation Army
-2003|OutKast|Hey Ya!
 2003|Beyoncé|Crazy in Love
-2003|50 Cent|In da Club
 2003|Evanescence|Bring Me to Life
 2003|Black Eyed Peas|Where Is the Love?
 2003|Linkin Park|Numb
@@ -958,11 +955,8 @@ const SONG_LISTS = {
 2003|Black Eyed Peas|Shut Up
 2003|Kelis|Milkshake
 2003|Muse|Time Is Running Out
-2003|50 Cent|P.I.M.P.
 2003|Beyoncé|Baby Boy
 2003|Britney Spears|Everytime
-2003|OutKast|Roses
-2003|JAY-Z|99 Problems
 2003|blink-182|I Miss You
 2003|Evanescence|My Immortal
 2003|Jet|Are You Gonna Be My Girl
@@ -972,6 +966,7 @@ const SONG_LISTS = {
 2003|Hoobastank|The Reason
 2003|Kylie Minogue|Slow
 2003|Snow Patrol|Run
+2003|Scooter|Maria (I Like It Loud)
 2004|USHER|Yeah!
 2004|Green Day|Boulevard of Broken Dreams
 2004|Eric Prydz|Call on Me
@@ -983,13 +978,11 @@ const SONG_LISTS = {
 2004|Gwen Stefani|Hollaback Girl
 2004|Gwen Stefani|What You Waiting For?
 2004|Destiny's Child|Lose My Breath
-2004|Eminem|Just Lose It
 2004|Natasha Bedingfield|Unwritten
 2004|Natasha Bedingfield|These Words
 2004|Anastacia|Left Outside Alone
 2004|Green Day|American Idiot
 2004|Green Day|Wake Me Up When September Ends
-2004|Snoop Dogg|Drop It Like It's Hot
 2004|Modest Mouse|Float On
 2004|Arcade Fire|Wake Up
 2004|My Chemical Romance|Helena
@@ -998,10 +991,10 @@ const SONG_LISTS = {
 2004|Akon|Lonely
 2004|The Killers|Somebody Told Me
 2004|KT Tunstall|Suddenly I See
+2004|Scooter|One (Always Hardcore)
 2005|James Blunt|You're Beautiful
 2005|Gorillaz|Feel Good Inc.
 2005|The Pussycat Dolls|Don't Cha
-2005|Kanye West|Gold Digger
 2005|Madonna|Hung Up
 2005|Coldplay|Fix You
 2005|Bob Sinclar|Love Generation
@@ -1010,7 +1003,6 @@ const SONG_LISTS = {
 2005|Black Eyed Peas|My Humps
 2005|Black Eyed Peas|Pump It
 2005|Arctic Monkeys|I Bet You Look Good on the Dancefloor
-2005|50 Cent|Candy Shop
 2005|Fall Out Boy|Sugar, We're Goin Down
 2005|Panic! At the Disco|I Write Sins Not Tragedies
 2005|The Fray|How to Save a Life
@@ -1068,7 +1060,6 @@ const SONG_LISTS = {
 2007|Timbaland|Apologize
 2007|MIKA|Grace Kelly
 2007|Avril Lavigne|Girlfriend
-2007|Kanye West|Stronger
 2007|Rihanna|Don't Stop the Music
 2007|Foo Fighters|The Pretender
 2007|MGMT|Kids
@@ -1076,7 +1067,6 @@ const SONG_LISTS = {
 2007|Linkin Park|What I've Done
 2007|Timbaland|The Way I Are
 2007|Leona Lewis|Bleeding Love
-2007|Soulja Boy|Crank That
 2007|Paramore|Misery Business
 2007|Fall Out Boy|Thnks fr th Mmrs
 2007|Justice|D.A.N.C.E.
@@ -1085,13 +1075,12 @@ const SONG_LISTS = {
 2007|Kate Nash|Foundations
 2007|Mark Ronson|Valerie
 2007|Britney Spears|Gimme More
-2007|Flo Rida|Low
 2007|Amy Macdonald|This Is the Life
 2007|Alicia Keys|No One
 2007|Sean Kingston|Beautiful Girls
 2007|Kaiser Chiefs|Ruby
-2007|M.I.A.|Paper Planes
 2007|Colbie Caillat|Bubbly
+2007|Basshunter|Now You're Gone
 2008|Lady Gaga|Poker Face
 2008|Coldplay|Viva la Vida
 2008|Katy Perry|I Kissed a Girl
@@ -1110,11 +1099,9 @@ const SONG_LISTS = {
 2008|Beyoncé|If I Were a Boy
 2008|Britney Spears|Womanizer
 2008|The Killers|Human
-2008|Kid Cudi|Day 'n' Nite
 2008|Adele|Chasing Pavements
 2008|Estelle|American Boy
 2008|Taylor Swift|You Belong With Me
-2008|Kanye West|Heartless
 2008|Empire of the Sun|We Are the People
 2008|The Ting Tings|That's Not My Name
 2008|Gabriella Cilmi|Sweet About Me
@@ -1122,9 +1109,10 @@ const SONG_LISTS = {
 2008|Florence + The Machine|Dog Days Are Over
 2008|James Morrison|Broken Strings
 2008|P!nk|Sober
+2008|Guru Josh Project|Infinity 2008
+2008|Milow|Ayo Technology
 2009|Black Eyed Peas|I Gotta Feeling
 2009|Lady Gaga|Bad Romance
-2009|JAY-Z|Empire State of Mind
 2009|Kesha|TiK ToK
 2009|Owl City|Fireflies
 2009|David Guetta|Sexy Bitch
@@ -1148,15 +1136,14 @@ const SONG_LISTS = {
 2009|Shakira|She Wolf
 2009|Michael Bublé|Haven't Met You Yet
 2009|La Roux|Bulletproof
-2009|Flo Rida|Right Round
 2009|Editors|Papillon
 2009|Green Day|21 Guns
 2009|OneRepublic|Secrets
+2009|Cascada|Evacuate the Dancefloor
 2010|Adele|Rolling in the Deep
 2010|Katy Perry|Firework
 2010|Shakira|Waka Waka
 2010|Bruno Mars|Just the Way You Are
-2010|Eminem|Love the Way You Lie
 2010|Yolanda Be Cool|We No Speak Americano
 2010|Duck Sauce|Barbra Streisand
 2010|Taio Cruz|Dynamite
@@ -1172,12 +1159,8 @@ const SONG_LISTS = {
 2010|Aloe Blacc|I Need a Dollar
 2010|Far East Movement|Like a G6
 2010|USHER|DJ Got Us Fallin' In Love
-2010|B.o.B|Airplanes
 2010|Hurts|Wonderful Life
-2010|Kanye West|Runaway
-2010|Wiz Khalifa|Black and Yellow
 2010|Foster the People|Pumped Up Kicks
-2010|Eminem|Not Afraid
 2010|Alexandra Stan|Mr. Saxobeat
 2010|Martin Solveig|Hello
 2010|Enrique Iglesias|I Like It
@@ -1209,7 +1192,6 @@ const SONG_LISTS = {
 2011|LMFAO|Sexy and I Know It
 2011|fun.|We Are Young
 2011|Of Monsters and Men|Little Talks
-2011|Flo Rida|Good Feeling
 2011|Calvin Harris|Feel So Close
 2011|Jessie J|Price Tag
 2011|Christina Perri|A Thousand Years
@@ -1218,7 +1200,6 @@ const SONG_LISTS = {
 2011|The Black Keys|Lonely Boy
 2011|One Direction|What Makes You Beautiful
 2012|PSY|Gangnam Style
-2012|Macklemore & Ryan Lewis|Thrift Shop
 2012|Rihanna|Diamonds
 2012|Swedish House Mafia|Don't You Worry Child
 2012|Imagine Dragons|Radioactive
@@ -1232,7 +1213,6 @@ const SONG_LISTS = {
 2012|will.i.am|Scream & Shout
 2012|Justin Bieber|Beauty and a Beat
 2012|Nicki Minaj|Starships
-2012|Flo Rida|Whistle
 2012|Adele|Skyfall
 2012|P!nk|Try
 2012|P!nk|Just Give Me a Reason
@@ -1242,7 +1222,6 @@ const SONG_LISTS = {
 2012|Maroon 5|Payphone
 2012|Maroon 5|One More Night
 2012|Train|Drive By
-2012|Kendrick Lamar|Swimming Pools (Drank)
 2012|Rihanna|Stay
 2012|Emeli Sandé|Next to Me
 2012|Disclosure|Latch
@@ -1262,8 +1241,6 @@ const SONG_LISTS = {
 2013|Katy Perry|Roar
 2013|Katy Perry|Dark Horse
 2013|John Legend|All of Me
-2013|Eminem|The Monster
-2013|Eminem|Rap God
 2013|Robin Thicke|Blurred Lines
 2013|Justin Timberlake|Mirrors
 2013|Ellie Goulding|Burn
@@ -1276,7 +1253,6 @@ const SONG_LISTS = {
 2013|Naughty Boy|La La La
 2013|Vance Joy|Riptide
 2013|Martin Garrix|Animals
-2013|Drake|Hold On, We're Going Home
 2013|Jason Derulo|Talk Dirty
 2013|Miley Cyrus|We Can't Stop
 2013|Arctic Monkeys|Why'd You Only Call Me When You're High?
@@ -1284,6 +1260,7 @@ const SONG_LISTS = {
 2013|Stromae|Papaoutai
 2013|MAGIC!|Rude
 2013|Pitbull|Timber
+2013|DVBBS|Tsunami
 2014|Mark Ronson|Uptown Funk
 2014|Taylor Swift|Shake It Off
 2014|Sia|Chandelier
@@ -1295,7 +1272,6 @@ const SONG_LISTS = {
 2014|Taylor Swift|Style
 2014|Sam Smith|Stay With Me
 2014|Ariana Grande|Problem
-2014|Iggy Azalea|Fancy
 2014|Maroon 5|Sugar
 2014|WALK THE MOON|Shut Up and Dance
 2014|Ed Sheeran|Sing
@@ -1306,17 +1282,14 @@ const SONG_LISTS = {
 2014|Avicii|The Nights
 2014|OneRepublic|Love Runs Out
 2014|Kiesza|Hideaway
-2014|Nicki Minaj|Anaconda
 2014|Jessie J|Bang Bang
 2014|Charli xcx|Boom Clap
-2014|Fetty Wap|Trap Queen
 2014|Kygo|Firestone
 2014|Lost Frequencies|Are You With Me
 2014|Conchita Wurst|Rise Like a Phoenix
 2015|Major Lazer|Lean On
 2015|Adele|Hello
 2015|Justin Bieber|Sorry
-2015|Drake|Hotline Bling
 2015|The Weeknd|Can't Feel My Face
 2015|Twenty One Pilots|Stressed Out
 2015|Alan Walker|Faded
@@ -1326,7 +1299,6 @@ const SONG_LISTS = {
 2015|Felix Jaehn|Ain't Nobody
 2015|Coldplay|Adventure of a Lifetime
 2015|Coldplay|Hymn for the Weekend
-2015|Wiz Khalifa|See You Again
 2015|Shawn Mendes|Stitches
 2015|Alvaro Soler|El Mismo Sol
 2015|Rihanna|FourFiveSeconds
@@ -1335,15 +1307,12 @@ const SONG_LISTS = {
 2015|The Weeknd|The Hills
 2015|Robin Schulz|Sugar
 2015|Twenty One Pilots|Ride
-2015|Kendrick Lamar|Alright
 2015|DNCE|Cake by the Ocean
 2015|Zara Larsson|Lush Life
 2015|Tame Impala|The Less I Know the Better
 2015|Lukas Graham|7 Years
-2015|G-Eazy|Me, Myself & I
 2016|Justin Timberlake|CAN'T STOP THE FEELING!
 2016|The Chainsmokers|Closer
-2016|Drake|One Dance
 2016|Rag'n'Bone Man|Human
 2016|Bruno Mars|24K Magic
 2016|The Weeknd|Starboy
@@ -1373,7 +1342,6 @@ const SONG_LISTS = {
 2017|Imagine Dragons|Believer
 2017|Dua Lipa|New Rules
 2017|Camila Cabello|Havana
-2017|Kendrick Lamar|HUMBLE.
 2017|Ed Sheeran|Castle on the Hill
 2017|Ed Sheeran|Perfect
 2017|Ed Sheeran|Galway Girl
@@ -1382,7 +1350,6 @@ const SONG_LISTS = {
 2017|Clean Bandit|Symphony
 2017|Jason Derulo|Swalla
 2017|J Balvin|Mi Gente
-2017|Post Malone|rockstar
 2017|Sam Smith|Too Good at Goodbyes
 2017|Harry Styles|Sign of the Times
 2017|Taylor Swift|Look What You Made Me Do
@@ -1390,8 +1357,6 @@ const SONG_LISTS = {
 2017|Kygo|It Ain't Me
 2017|Lorde|Green Light
 2017|Charlie Puth|Attention
-2017|Lil Uzi Vert|XO Tour Llif3
-2017|French Montana|Unforgettable
 2017|Bebe Rexha|Meant to Be
 2017|Shawn Mendes|There's Nothing Holdin' Me Back
 2017|Katy Perry|Chained to the Rhythm
@@ -1399,17 +1364,12 @@ const SONG_LISTS = {
 2017|Rita Ora|Anywhere
 2018|Ariana Grande|thank u, next
 2018|Lady Gaga|Shallow
-2018|Drake|God's Plan
-2018|Childish Gambino|This Is America
 2018|Calvin Harris|One Kiss
 2018|Panic! At the Disco|High Hopes
 2018|Ariana Grande|no tears left to cry
 2018|Dynoro|In My Mind
-2018|Travis Scott|SICKO MODE
-2018|Drake|In My Feelings
 2018|Billie Eilish|lovely
 2018|Marshmello|Happier
-2018|Cardi B|I Like It
 2018|5 Seconds of Summer|Youngblood
 2018|Halsey|Without Me
 2018|Post Malone|Better Now
@@ -1418,9 +1378,9 @@ const SONG_LISTS = {
 2018|David Guetta|Flames
 2018|Lewis Capaldi|Someone You Loved
 2018|George Ezra|Shotgun
-2018|Juice WRLD|Lucid Dreams
 2018|Mark Ronson|Nothing Breaks Like a Heart
 2018|Ava Max|Sweet but Psycho
+2018|Alvaro Soler|La Cintura
 2019|Billie Eilish|bad guy
 2019|Tones And I|Dance Monkey
 2019|The Weeknd|Blinding Lights
@@ -1445,15 +1405,11 @@ const SONG_LISTS = {
 2019|Topic|Breaking Me
 2019|Selena Gomez|Lose You to Love Me
 2019|Maroon 5|Memories
-2019|Roddy Ricch|The Box
-2019|Arizona Zervas|ROXANNE
 2019|Avicii|SOS
 2020|Dua Lipa|Levitating
 2020|Miley Cyrus|Midnight Sky
-2020|Cardi B|WAP
 2020|BTS|Dynamite
 2020|Glass Animals|Heat Waves
-2020|24kGoldn|Mood
 2020|Dua Lipa|Physical
 2020|Dua Lipa|Break My Heart
 2020|The Weeknd|Save Your Tears
@@ -1465,16 +1421,15 @@ const SONG_LISTS = {
 2020|Billie Eilish|Therefore I Am
 2020|Justin Bieber|Holy
 2020|Ariana Grande|positions
-2020|Megan Thee Stallion|Savage
 2020|Jawsh 685|Savage Love
 2020|BLACKPINK|How You Like That
 2020|Purple Disco Machine|Hypnotized
 2020|Tate McRae|you broke me first
 2020|AC/DC|Shot in the Dark
 2020|Tiësto|The Business
+2020|Zoe Wees|Control
 2021|Måneskin|I WANNA BE YOUR SLAVE
 2021|Olivia Rodrigo|good 4 u
-2021|Lil Nas X|INDUSTRY BABY
 2021|Ed Sheeran|Bad Habits
 2021|Adele|Easy On Me
 2021|The Kid LAROI|STAY
@@ -1514,16 +1469,15 @@ const SONG_LISTS = {
 2022|Lewis Capaldi|Forget Me
 2022|SZA|Kill Bill
 2022|RAYE|Escapism.
-2022|Metro Boomin|Creepin'
 2022|ROSALÍA|DESPECHÁ
 2022|Bad Bunny|Tití Me Preguntó
 2022|Imagine Dragons|Bones
 2022|Sam Ryder|SPACE MAN
 2022|KALUSH|Stefania
 2022|James Hype|Ferrari
+2022|KAMRAD|I Believe
 2023|Miley Cyrus|Flowers
 2023|Dua Lipa|Dance the Night
-2023|Doja Cat|Paint the Town Red
 2023|Tate McRae|greedy
 2023|Olivia Rodrigo|vampire
 2023|Loreen|Tattoo
@@ -1535,7 +1489,6 @@ const SONG_LISTS = {
 2023|David Kushner|Daylight
 2023|Jung Kook|Seven
 2023|Teddy Swims|Lose Control
-2023|Jack Harlow|Lovin On Me
 2023|The Rolling Stones|Angry
 2023|The Beatles|Now and Then
 2023|Calvin Harris|Miracle
@@ -1556,8 +1509,6 @@ const SONG_LISTS = {
 2024|Sabrina Carpenter|Taste
 2024|Hozier|Too Sweet
 2024|Lady Gaga|Die With A Smile
-2024|Kendrick Lamar|Not Like Us
-2024|Kendrick Lamar|luther
 2024|Taylor Swift|Fortnight
 2024|Billie Eilish|LUNCH
 2024|Beyoncé|TEXAS HOLD 'EM
@@ -1568,9 +1519,7 @@ const SONG_LISTS = {
 2024|Gracie Abrams|That's So True
 2024|Lola Young|Messy
 2024|Linkin Park|The Emptiness Machine
-2024|Tommy Richman|MILLION DOLLAR BABY
 2024|Post Malone|I Had Some Help
-2024|Eminem|Houdini
 2024|Nemo|The Code
 2024|Baby Lasagna|Rim Tim Tagi Dim
 2024|Myles Smith|Stargazing
@@ -1584,7 +1533,6 @@ const SONG_LISTS = {
 2025|Ed Sheeran|Azizam
 2025|Ed Sheeran|Sapphire
 2025|Bad Bunny|DtMF
-2025|Doechii|Anxiety
 2025|Benson Boone|Mystical Magical
 2025|Olivia Dean|Man I Need
 2025|sombr|undressed
@@ -1602,14 +1550,18 @@ const SONG_LISTS = {
 1959|Dalida|Am Tag, als der Regen kam
 1960|Trude Herr|Ich will keine Schokolade
 1961|Nana Mouskouri|Weiße Rosen aus Athen
+1961|Bill Ramsey|Zuckerpuppe
 1962|Conny Froboess|Zwei kleine Italiener
 1962|Freddy Quinn|Junge, komm bald wieder
 1962|Mina|Heißer Sand
+1962|Bill Ramsey|Ohne Krimi geht die Mimi nie ins Bett
 1963|Manuela|Schuld war nur der Bossa Nova
 1963|Gitte Hænning|Ich will 'nen Cowboy als Mann
+1963|Paul Kuhn|Es gibt kein Bier auf Hawaii
 1964|Siw Malmkvist|Liebeskummer lohnt sich nicht
 1965|Drafi Deutscher|Marmor, Stein und Eisen bricht
 1965|Udo Jürgens|Siebzehn Jahr, blondes Haar
+1965|Peggy March|Mit 17 hat man noch Träume
 1966|Udo Jürgens|Merci, Chérie
 1966|Roy Black|Ganz in Weiß
 1967|Heintje|Mama
@@ -1618,15 +1570,19 @@ const SONG_LISTS = {
 1969|Michael Holm|Mendocino
 1970|Peter Maffay|Du
 1970|Katja Ebstein|Wunder gibt es immer wieder
+1970|Wencke Myhre|Er hat ein knallrotes Gummiboot
 1971|Tony Marshall|Schöne Maid
 1971|Roy Black|Schön ist es auf der Welt zu sein
 1972|Jürgen Marcus|Eine neue Liebe ist wie ein neues Leben
 1972|Rex Gildo|Fiesta Mexicana
 1972|Juliane Werding|Am Tag, als Conny Kramer starb
 1972|Christian Anders|Es fährt ein Zug nach Nirgendwo
+1972|Roberto Blanco|Ein bißchen Spaß muß sein
+1972|Heino|Blau blüht der Enzian
 1973|Jürgen Marcus|Ein Festival der Liebe
 1973|Cindy & Bert|Immer wieder sonntags
 1973|Udo Lindenberg|Alles klar auf der Andrea Doria
+1973|Bläck Fööss|In unserem Veedel
 1974|Udo Jürgens|Griechischer Wein
 1974|Reinhard Mey|Über den Wolken
 1974|Vicky Leandros|Theo, wir fahr'n nach Lodz
@@ -1634,8 +1590,12 @@ const SONG_LISTS = {
 1974|Kraftwerk|Autobahn
 1974|Nina Hagen|Du hast den Farbfilm vergessen
 1974|Michael Holm|Tränen lügen nicht
+1974|Udo Jürgens|Ein ehrenwertes Haus
+1974|Gunter Gabriel|Hey Boss, ich brauch mehr Geld
 1975|Marianne Rosenberg|Er gehört zu mir
 1975|Vicky Leandros|Ich liebe das Leben
+1975|Mike Krüger|Mein Gott, Walther
+1975|Marianne Rosenberg|Ich bin wie du
 1976|Udo Jürgens|Aber bitte mit Sahne
 1976|Jürgen Drews|Ein Bett im Kornfeld
 1976|Costa Cordalis|Anita
@@ -1643,14 +1603,17 @@ const SONG_LISTS = {
 1976|Peter Alexander|Die kleine Kneipe
 1976|Puhdys|Alt wie ein Baum
 1976|Wolfgang Ambros|Schifoan
+1976|Peter Maffay|Und es war Sommer
 1977|Howard Carpendale|Ti amo
 1977|Udo Jürgens|Mit 66 Jahren
 1977|Tony Holiday|Tanze Samba mit mir
+1977|Truck Stop|Ich möcht' so gern Dave Dudley hör'n
 1978|Karat|Über sieben Brücken mußt du gehn
 1978|Westernhagen|Mit Pfefferminz bin ich dein Prinz
 1978|Kraftwerk|Das Model
 1978|Kraftwerk|Die Roboter
 1978|Nina Hagen|TV-Glotzer
+1978|Vader Abraham|Das Lied der Schlümpfe
 1979|Dschinghis Khan|Dschinghis Khan
 1979|Peter Maffay|So bist du
 1979|Dschinghis Khan|Moskau
@@ -1660,6 +1623,9 @@ const SONG_LISTS = {
 1980|Extrabreit|Hurra, hurra, die Schule brennt
 1980|Truck Stop|Der wilde, wilde Westen
 1980|Fehlfarben|Ein Jahr (Es geht voran)
+1980|Bots|Sieben Tage lang
+1980|Mike Krüger|Der Nippel
+1980|Grauzone|Eisbär
 1981|Falco|Der Kommissar
 1981|Spider Murphy Gang|Skandal im Sperrbezirk
 1981|Gottlieb Wendehals|Polonäse Blankenese
@@ -1667,6 +1633,8 @@ const SONG_LISTS = {
 1981|Kraftwerk|Computer Liebe
 1981|Ideal|Eiszeit
 1981|DAF|Der Mussolini
+1981|Roland Kaiser|Dich zu lieben
+1981|Rainhard Fendrich|Strada del Sole
 1982|Udo Jürgens|Ich war noch niemals in New York
 1982|Nena|Nur geträumt
 1982|Trio|Da Da Da
@@ -1677,6 +1645,8 @@ const SONG_LISTS = {
 1982|Hans Hartz|Die weißen Tauben sind müde
 1982|Rainhard Fendrich|Es lebe der Sport
 1982|Frl. Menke|Hohe Berge
+1982|Spider Murphy Gang|Ich schau dich an (Peep Peep)
+1982|UKW|Sommersprossen
 1983|Nena|99 Luftballons
 1983|Udo Lindenberg|Sonderzug nach Pankow
 1983|Wolfgang Petry|Wahnsinn
@@ -1684,6 +1654,7 @@ const SONG_LISTS = {
 1983|DÖF|Codo
 1983|Peter Schilling|Die Wüste lebt
 1983|Nino de Angelo|Jenseits von Eden
+1983|Geier Sturzflug|Bruttosozialprodukt
 1984|Nena|Irgendwie, irgendwo, irgendwann
 1984|Herbert Grönemeyer|Männer
 1984|Klaus Lage|1000 und 1 Nacht
@@ -1692,6 +1663,7 @@ const SONG_LISTS = {
 1984|Herbert Grönemeyer|Alkohol
 1984|STS|Fürstenfeld
 1984|Die Ärzte|Zu spät
+1984|Nena|Fragezeichen
 1985|Falco|Rock Me Amadeus
 1985|Münchener Freiheit|Ohne dich
 1985|EAV|Ba-Ba-Banküberfall
@@ -1708,21 +1680,26 @@ const SONG_LISTS = {
 1986|Die Flippers|Die rote Sonne von Barbados
 1987|Erste Allgemeine Verunsicherung|Küss die Hand, schöne Frau
 1987|Münchener Freiheit|So lang' man Träume noch leben kann
+1987|Westernhagen|Freiheit
 1988|Die Ärzte|Westerland
 1988|Die Toten Hosen|Hier kommt Alex
 1988|Rainhard Fendrich|Macho Macho
 1988|Herbert Grönemeyer|Was soll das
+1988|Roland Kaiser|Ich glaub es geht schon wieder los
 1989|Westernhagen|Sexy
 1989|Rainhard Fendrich|I Am from Austria
 1989|Nena|Wunder gescheh'n
+1989|Frank Zander|Hier kommt Kurt
 1990|Matthias Reim|Verdammt, ich lieb' dich
 1990|Pur|Lena
+1990|Torfrock|Beinhart
 1991|Die Prinzen|Millionär
 1991|Die Prinzen|Gabi und Klaus
 1991|Hape Kerkeling|Das ganze Leben ist ein Quiz
-1992|Die Fantastischen Vier|Die da!?
+1991|Matthias Reim|Ich hab' mich so auf dich gefreut
 1992|Die Prinzen|Küssen verboten
 1992|Hubert von Goisern|Koa Hiatamadl
+1992|Wolfgang Petry|Verlieben, verloren, vergessen, verzeih'n
 1993|Die Ärzte|Schrei nach Liebe
 1993|Die Prinzen|Alles nur geklaut
 1993|Die Toten Hosen|Alles aus Liebe
@@ -1731,20 +1708,21 @@ const SONG_LISTS = {
 1993|Helge Schneider|Katzeklo
 1994|Lucilectric|Mädchen
 1994|Selig|Ohne Dich
+1994|K2|Der Berg ruft
 1995|Pur|Abenteuerland
 1995|Blümchen|Herz an Herz
-1995|Die Fantastischen Vier|Sie ist weg
-1995|Fettes Brot|Nordisch by Nature
 1995|Die Ärzte|Schunder-Song
 1995|Rammstein|Du riechst so gut
-1996|Fettes Brot|Jein
+1995|Die Doofen|Mief
+1995|Andrea Berg|Die Gefühle haben Schweigepflicht
 1996|Die Toten Hosen|Zehn kleine Jägermeister
 1996|Blümchen|Boomerang
+1996|Die Toten Hosen|Bonnie & Clyde
 1997|Rammstein|Engel
 1997|Rammstein|Du hast
-1997|Freundeskreis|A-N-N-A
-1997|Sabrina Setlur|Du liebst mich nicht
-1997|Thomas D|Rückenwind
+1997|Wolfgang Petry|Weiß der Geier
+1997|Puhdys|Hey, wir woll'n die Eisbär'n sehn!
+1997|Blümchen|Nur geträumt
 1998|Die Ärzte|Männer sind Schweine
 1998|Falco|Out of the Dark
 1998|Oli.P|Flugzeuge im Bauch
@@ -1752,35 +1730,35 @@ const SONG_LISTS = {
 1998|Guildo Horn|Guildo hat euch lieb
 1998|Xavier Naidoo|20.000 Meilen
 1998|Echt|Wir haben's getan
-1998|Beginner|Liebes Lied
-1998|Die Firma|Die Eine
 1999|Echt|Du trägst keine Liebe in dir
 1999|Stefan Raab|Maschen-Draht-Zaun
-1999|Die Fantastischen Vier|MfG
 1999|Echt|Weinst du
-1999|Freundeskreis|Mit dir
 1999|Xavier Naidoo|Sie sieht mich nicht
 1999|Die 3. Generation|Leb!
+1999|Mickie Krause|Zehn nackte Friseusen
 2000|DJ Ötzi|Anton aus Tirol
-2000|Deichkind|Bon Voyage
 2000|Stefan Raab|Wadde hadde dudde da?
 2000|Die Ärzte|Wie es geht
 2000|Die Ärzte|Manchmal haben Frauen...
 2000|Ayman|Mein Stern
 2000|Laith Al-Deen|Bilder von dir
+2000|DJ Ötzi|Hey Baby
+2000|Olaf Henning|Cowboy und Indianer
+2000|Brings|Superjeilezick
 2001|Rammstein|Sonne
 2001|Seeed|Dickes B
 2001|Andrea Berg|Du hast mich tausendmal belogen
-2001|Fettes Brot|Schwule Mädchen
 2001|Rammstein|Mutter
 2001|Rammstein|Ich will
-2001|Samy Deluxe|Weck mich auf
 2001|Die Prinzen|Deutschland
+2001|Stefan Raab|Wir kiffen!
+2001|Seeed|Dancehall Caballeros
 2002|Herbert Grönemeyer|Mensch
 2002|Sportfreunde Stiller|Ein Kompliment
 2002|Wir sind Helden|Guten Tag
 2002|Herbert Grönemeyer|Der Weg
 2002|Ben|Engel
+2002|Stefan Raab|Gebt das Hanf frei!
 2003|Höhner|Viva Colonia
 2003|Buddy|Ab in den Süden
 2003|Die Ärzte|Unrockbar
@@ -1790,9 +1768,10 @@ const SONG_LISTS = {
 2003|Wolfsheim|Kein Zurück
 2003|Xavier Naidoo|Ich kenne nichts
 2003|Christina Stürmer|Ich lebe
+2003|DJ Ötzi|Burger Dance
+2003|Die Ärzte|Deine Schuld
 2004|Juli|Perfekte Welle
 2004|Silbermond|Symphonie
-2004|Sido|Mein Block
 2004|Söhne Mannheims|Und wenn ein Lied
 2004|Juli|Geile Zeit
 2004|Silbermond|Durch die Nacht
@@ -1802,14 +1781,14 @@ const SONG_LISTS = {
 2004|Annett Louisan|Das Spiel
 2004|Oomph!|Augen auf!
 2004|MIA.|Hungriges Herz
+2004|De Randfichten|Lebt denn dr alte Holzmichl noch
 2005|Tokio Hotel|Durch den Monsun
-2005|Fettes Brot|Emanuela
 2005|Seeed|Ding
 2005|Wir sind Helden|Nur ein Wort
 2005|Xavier Naidoo|Dieser Weg
 2005|Rammstein|Benzin
 2005|Tokio Hotel|Schrei
-2006|Deichkind|Remmidemmi (Yippie Yippie Yeah)
+2005|Seeed|Aufstehn!
 2006|Silbermond|Das Beste
 2006|Sportfreunde Stiller|'54, '74, '90, 2006
 2006|MIA.|Tanz der Moleküle
@@ -1827,141 +1806,464 @@ const SONG_LISTS = {
 2007|Ich + Ich|So soll es bleiben
 2007|Ich + Ich|Stark
 2007|Herbert Grönemeyer|Stück vom Himmel
+2007|Höhner|Wenn nicht jetzt, wann dann?
+2007|Alex C.|Du hast den schönsten Arsch der Welt
+2007|Markus Becker|Das rote Pferd
+2007|Michael Wendler|Sie liebt den DJ
+2007|Die Ärzte|Lasse redn
+2007|LaFee|Heul doch
 2008|Peter Fox|Haus am See
 2008|Peter Fox|Alles neu
 2008|Peter Fox|Schwarz zu blau
 2008|Peter Fox|Stadtaffe
 2008|Polarkreis 18|Allein allein
 2008|Clueso|Gewinner
-2008|Fettes Brot|Bettina, zieh dir bitte etwas an
 2008|Rosenstolz|Gib mir Sonne
-2008|Deichkind|Arbeit nervt
+2008|Tim Toupet|So ein schöner Tag
+2008|Alex C.|Doktorspiele
+2008|Axel Fischer|Amsterdam
+2008|Helene Fischer|Die Hölle morgen früh
+2008|Alexander Marcus|Papaya
+2008|Udo Lindenberg|Mein Ding
 2009|Silbermond|Irgendwas bleibt
 2009|Ich + Ich|Pflaster
 2009|Silbermond|Krieger des Lichts
 2009|Jan Delay|Oh Jonny
-2009|Sido|Hey du!
 2009|Rammstein|Pussy
+2009|Culcha Candela|Monsta
+2009|Die Atzen|Das geht ab
+2009|Helene Fischer|Ich will immer wieder... dieses Fieber spür'n
+2009|Die Flippers|Wir sagen danke schön
+2009|Höhner|Schenk mir dein Herz
+2009|Cassandra Steen|Stadt
 2010|Unheilig|Geboren um zu leben
 2010|Lena|Satellite
 2010|Philipp Poisel|Wie soll ein Mensch das ertragen
-2010|Die Fantastischen Vier|Gebt uns ruhig die Schuld
-2010|Sido|Der Himmel soll warten
 2010|Juli|Elektrisches Gefühl
+2010|Die Atzen|Disco Pogo
+2010|Culcha Candela|Berlin City Girl
+2010|Mickie Krause|Schatzi schenk mir ein Foto
+2010|Andreas Gabalier|I sing a Liad für di
+2010|Revolverheld|Halt dich an mir fest
 2011|Tim Bendzko|Nur noch kurz die Welt retten
 2011|Frida Gold|Wovon sollen wir träumen
-2011|Casper|So perfekt
 2011|Jupiter Jones|Still
 2011|Andreas Bourani|Nur in meinem Kopf
 2011|Tim Bendzko|Wenn Worte meine Sprache wären
 2011|Herbert Grönemeyer|Schiffsverkehr
-2011|Cro|Easy
+2011|Culcha Candela|Von Allein
+2011|Kasalla|Pirate
+2011|Glasperlenspiel|Echt
 2012|Die Toten Hosen|Tage wie diese
-2012|Deichkind|Leider geil
-2012|Sido|Bilder im Kopf
-2012|Marteria|Lila Wolken
-2012|Cro|Du
 2012|Kraftklub|Songs für Liam
-2012|XAVAS|Schau nicht mehr zurück
 2012|Mark Forster|Auf dem Weg
 2012|Silbermond|Himmel auf
 2012|Die Toten Hosen|Altes Fieber
-2012|Max Herre|Wolke 7
 2012|Seeed|Augenbling
+2012|Cat Ballou|Et jitt kei Wood
+2012|Pulcino Pio|Das kleine Küken piept
+2012|Santiano|Santiano
+2012|Mickie Krause|Nur noch Schuhe an
+2012|Unheilig|So wie du warst
 2013|Helene Fischer|Atemlos durch die Nacht
-2013|Alligatoah|Willst du
 2013|Adel Tawil|Lieder
 2013|Sportfreunde Stiller|Applaus, Applaus
-2013|Sido|Einer dieser Steine
 2013|Revolverheld|Ich lass für dich das Licht an
-2013|Casper|Hinterland
-2013|Cro|Whatever
 2013|Bosse|Schönste Zeit
 2013|Christina Stürmer|Millionen Lichter
+2013|Brings|Kölsche Jung
+2013|Beatrice Egli|Mein Herz
+2013|voXXclub|Rock mi
+2013|Mia Julia|Oh Baby
+2013|Peter Wackel|Scheiß drauf!
+2013|Helene Fischer|Fehlerfrei
+2013|Sportfreunde Stiller|New York, Rio, Rosenheim
 2014|Andreas Bourani|Auf uns
 2014|Mark Forster|Au revoir
-2014|Cro|Traum
 2014|Wanda|Bologna
-2014|Marteria|Kids (2 Finger an den Kopf)
 2014|Jan Delay|St. Pauli
 2014|Mark Forster|Flash mich
 2014|Kraftklub|Schüsse in die Luft
+2014|Roland Kaiser|Warum hast du nicht nein gesagt
+2014|Querbeat|Nie mehr Fastelovend
+2014|Stefan Stürmer|Scheiß auf Schickimicki
+2014|Kasalla|Stadt met K
+2014|Philipp Dittberner|Wolke 4
+2014|Andreas Bourani|Auf anderen Wegen
+2014|Andreas Bourani|Hey
 2015|Namika|Lieblingsmensch
 2015|Sarah Connor|Wie schön du bist
-2015|K.I.Z|Hurra die Welt geht unter
 2015|Joris|Herz über Kopf
-2015|Sido|Astronaut
 2015|AnnenMayKantereit|Oft gefragt
 2015|Johannes Oerding|Alles brennt
 2015|Glasperlenspiel|Geiles Leben
 2015|Silbermond|Leichtes Gepäck
 2015|Mark Forster|Bauch und Kopf
-2015|Deichkind|So'ne Musik
 2015|Andreas Gabalier|Hulapalu
+2015|Seiler und Speer|Ham kummst
+2015|Stereoact|Die immer lacht
+2015|Peter Wackel|Die Nacht von Freitag auf Montag
+2015|Mia Julia|Mallorca (Da bin ich daheim)
+2015|Wolkenfrei|Wolke 7
 2016|Max Giesinger|80 Millionen
 2016|Mark Forster|Chöre
 2016|AnnenMayKantereit|Pocahontas
 2016|Udo Lindenberg|Durch die schweren Zeiten
-2016|Beginner|Ahnma
 2016|Wincent Weiss|Musik sein
 2016|Tim Bendzko|Keine Maschine
 2016|Clueso|Neuanfang
-2016|Bonez MC|Palmen aus Plastik
-2016|Bonez MC|Ohne mein Team
 2016|Lorenz Büffel|Johnny Däpp
 2016|Max Giesinger|Wenn sie tanzt
-2017|Bausa|Was du Liebe nennst
+2016|Vanessa Mai|Ich sterb für dich
+2016|Maite Kelly|Sieben Leben für dich
+2016|Kerstin Ott|Scheissmelodie
+2016|Mark Forster|Wir sind groß
 2017|Helene Fischer|Achterbahn
 2017|Wincent Weiss|Feuerwerk
 2017|Mark Forster|Sowieso
 2017|Adel Tawil|Ist da jemand
-2017|Cro|Unendlichkeit
 2017|Helene Fischer|Herzbeben
-2017|SXTN|Von Party zu Party
 2017|Bilderbuch|Bungalow
+2017|Tobee|Helikopter 117
+2017|Helene Fischer|Nur mit dir
+2017|Ingo ohne Flamingo|Saufen - Morgens, mittags, abends
+2017|Ben Zucker|Na und?!
+2017|Michael Wendler|Egal
+2017|LEA|Leiser
 2018|Namika|Je ne parle pas français
-2018|Olexesh|Magisch
-2018|Capital Bra|One Night Stand
-2018|Capital Bra|Neymar
-2018|Bonez MC|500 PS
 2018|AnnenMayKantereit|Marie
-2018|Mero|Baller los
 2018|Max Giesinger|Legenden
-2019|Apache 207|Roller
-2019|Capital Bra|Cherry Lady
-2019|Juju|Vermissen
+2018|Kerstin Ott|Regenbogenfarben
+2018|Almklausi|Mama Laudaaa
+2018|FiNCH|Abfahrt
+2018|LEA|Immer wenn wir uns sehn
+2018|Mark Forster|Einmal
 2019|Rammstein|Deutschland
 2019|Rammstein|Ausländer
 2019|Seeed|Ticket
 2019|Johannes Oerding|An guten Tagen
-2019|Sido|Tausend Tattoos
-2019|Shirin David|Gib ihm
-2019|Samra|Wieder Lila
 2019|Tim Bendzko|Hoch
-2019|KUMMER|9010
-2020|Apache 207|Bläulich
-2020|Apache 207|Fame
+2019|Mickie Krause|Eine Woche wach
+2019|LOTTE|Auf das, was da noch kommt
 2020|LEA|Treppenhaus
 2020|Mark Forster|Übermorgen
-2021|KUMMER|Der letzte Song (Alles wird gut)
 2021|Danger Dan|Das ist alles von der Kunstfreiheit gedeckt
-2021|Shirin David|Ich darf das
 2021|Helene Fischer|Vamos a Marte
-2022|Nina Chuba|Wildberry Lillet
+2021|Ikke Hüftgold|Bumsbar
+2021|Montez|Auf & ab
 2022|DJ Robin|Layla
 2022|Domiziana|Ohne Benzin
 2022|Rammstein|Zeit
 2022|Peter Fox|Zukunft Pink
 2022|Kraftklub|Ein Song reicht
 2022|Julian Sommer|Dicht im Flieger
+2022|Mia Julia|Der Zug hat keine Bremse
+2022|Tream|Lebenslang
+2022|Die Zipfelbuben|Olivia
+2022|AYLIVA|Sie weiß
 2023|Udo Lindenberg|Komet
-2023|Ski Aggu|Friesenjung
 2023|Peter Fox|Vergessen wie
-2023|Nina Chuba|Mangos mit Chili
 2023|Herbert Grönemeyer|Deine Hand
-2023|Shirin David|Lächel doch mal
-2024|Shirin David|Bauch Beine Po
+2023|Berq|Rote Flaggen
+2023|AYLIVA|Hässlich
+2024|Oimara|Wackelkontakt
+2024|Isi Glück|Oberteil
+2024|Zartmann|Tau mich auf
+2024|AYLIVA|Wunder
 2025|Abor & Tynna|Baller`,
+
+  rap: `
+1979|The Sugarhill Gang|Rapper's Delight
+1982|Grandmaster Flash|The Message
+1986|Beastie Boys|Fight for Your Right
+1986|Run-D.M.C.|Walk This Way
+1988|N.W.A.|Straight Outta Compton
+1990|MC Hammer|U Can't Touch This
+1990|Vanilla Ice|Ice Ice Baby
+1991|Naughty by Nature|O.P.P.
+1992|House of Pain|Jump Around
+1992|Dr. Dre|Nuthin' But a "G" Thang
+1992|Sir Mix-A-Lot|Baby Got Back
+1992|Kris Kross|Jump
+1992|Ice Cube|It Was a Good Day
+1992|Die Fantastischen Vier|Die da!?
+1993|Wu-Tang Clan|C.R.E.A.M.
+1993|Snoop Dogg|Gin and Juice
+1993|Cypress Hill|Insane in the Brain
+1993|Die Fantastischen Vier|Tag am Meer
+1994|Warren G|Regulate
+1994|The Notorious B.I.G.|Juicy
+1995|Coolio|Gangsta's Paradise
+1995|2Pac|California Love
+1995|Die Fantastischen Vier|Sie ist weg
+1995|Fettes Brot|Nordisch by Nature
+1996|Fugees|Killing Me Softly With His Song
+1996|Fugees|Ready or Not
+1996|Fettes Brot|Jein
+1997|The Notorious B.I.G.|Hypnotize
+1997|Will Smith|Men in Black
+1997|Will Smith|Gettin' Jiggy Wit It
+1997|Freundeskreis|A-N-N-A
+1997|Sabrina Setlur|Du liebst mich nicht
+1997|Thomas D|Rückenwind
+1997|Diddy|I'll Be Missing You
+1998|Beastie Boys|Intergalactic
+1998|JAY-Z|Hard Knock Life
+1998|Pras|Ghetto Supastar
+1998|Lauryn Hill|Doo Wop (That Thing)
+1998|Beginner|Liebes Lied
+1998|Die Firma|Die Eine
+1998|Fettes Brot|Können diese Augen lügen
+1998|Beginner|Hammerhart
+1998|Beginner|Füchse
+1998|2Pac|Changes
+1998|DMX|Ruff Ryders' Anthem
+1999|Dr. Dre|Still D.R.E.
+1999|Eminem|My Name Is
+1999|Dr. Dre|The Next Episode
+1999|Die Fantastischen Vier|MfG
+1999|Freundeskreis|Mit dir
+1999|Freundeskreis|Esperanto
+1999|Afrob|Reimemonster
+2000|Eminem|The Real Slim Shady
+2000|Eminem|Stan
+2000|OutKast|Ms. Jackson
+2000|Deichkind|Bon Voyage
+2001|Missy Elliott|Get Ur Freak On
+2001|Afroman|Because I Got High
+2001|Fettes Brot|Schwule Mädchen
+2001|Samy Deluxe|Weck mich auf
+2001|Ja Rule|Always on Time
+2001|Busta Rhymes|Break Ya Neck
+2002|Eminem|Lose Yourself
+2002|Nelly|Hot in Herre
+2002|Eminem|Without Me
+2002|Nelly|Dilemma
+2002|Kool Savas|Der beste Tag meines Lebens
+2002|Massive Töne|Cruisen
+2002|Eminem|'Till I Collapse
+2002|Snoop Dogg|Beautiful
+2003|OutKast|Hey Ya!
+2003|50 Cent|In da Club
+2003|50 Cent|P.I.M.P.
+2003|OutKast|Roses
+2003|JAY-Z|99 Problems
+2003|Eko Fresh|Ich bin jung und brauche das Geld
+2003|Lumidee|Never Leave You
+2004|Eminem|Just Lose It
+2004|Snoop Dogg|Drop It Like It's Hot
+2004|Sido|Mein Block
+2004|Sido|Fuffies im Club
+2004|Die Fantastischen Vier|Troy
+2004|Eminem|Mockingbird
+2005|Kanye West|Gold Digger
+2005|50 Cent|Candy Shop
+2005|Fettes Brot|Emanuela
+2005|Fettes Brot|An Tagen wie diesen
+2005|Fler|NDW 2005
+2005|Chamillionaire|Ridin'
+2006|Deichkind|Remmidemmi (Yippie Yippie Yeah)
+2006|Bushido|Sonnenbank Flavour
+2006|Bushido|Von der Skyline zum Bordstein zurück
+2006|Sido|Straßenjunge
+2007|Kanye West|Stronger
+2007|Soulja Boy|Crank That
+2007|Flo Rida|Low
+2007|M.I.A.|Paper Planes
+2007|Die Fantastischen Vier|Einfach sein
+2007|Azad|Prison Break Anthem
+2007|Die Fantastischen Vier|Ernten was wir säen
+2008|Kid Cudi|Day 'n' Nite
+2008|Kanye West|Heartless
+2008|Fettes Brot|Bettina, zieh dir bitte etwas an
+2008|Deichkind|Arbeit nervt
+2008|Sido|Halt dein Maul
+2008|Bushido|Für immer jung
+2008|T.I.|Live Your Life
+2008|Lil Wayne|Lollipop
+2009|JAY-Z|Empire State of Mind
+2009|Flo Rida|Right Round
+2009|Sido|Hey du!
+2010|Eminem|Love the Way You Lie
+2010|B.o.B|Airplanes
+2010|Kanye West|Runaway
+2010|Wiz Khalifa|Black and Yellow
+2010|Eminem|Not Afraid
+2010|Die Fantastischen Vier|Gebt uns ruhig die Schuld
+2010|Sido|Der Himmel soll warten
+2010|Bushido|Alles wird gut
+2010|Bushido|Zeiten ändern dich
+2010|Marteria|Verstrahlt
+2010|Kanye West|POWER
+2011|Flo Rida|Good Feeling
+2011|Casper|So perfekt
+2011|Cro|Easy
+2011|K.I.Z|Urlaub fürs Gehirn
+2011|Casper|Auf und davon
+2011|Kool Savas|Aura
+2011|Macklemore|Can't Hold Us
+2011|Snoop Dogg|Young, Wild & Free
+2011|Gym Class Heroes|Stereo Hearts
+2012|Macklemore & Ryan Lewis|Thrift Shop
+2012|Flo Rida|Whistle
+2012|Kendrick Lamar|Swimming Pools (Drank)
+2012|Deichkind|Leider geil
+2012|Sido|Bilder im Kopf
+2012|Marteria|Lila Wolken
+2012|Cro|Du
+2012|XAVAS|Schau nicht mehr zurück
+2012|Max Herre|Wolke 7
+2012|Haftbefehl|Chabos wissen wer der Babo ist
+2012|Cro|Einmal um die Welt
+2012|Deichkind|Bück dich hoch
+2013|Eminem|The Monster
+2013|Eminem|Rap God
+2013|Drake|Hold On, We're Going Home
+2013|Alligatoah|Willst du
+2013|Sido|Einer dieser Steine
+2013|Casper|Hinterland
+2013|Cro|Whatever
+2013|Sido|Liebe
+2013|K.I.Z|Ein Affe und ein Pferd
+2013|Casper|Im Ascheregen
+2014|Iggy Azalea|Fancy
+2014|Nicki Minaj|Anaconda
+2014|Fetty Wap|Trap Queen
+2014|Cro|Traum
+2014|Marteria|Kids (2 Finger an den Kopf)
+2014|Haftbefehl|Lass die Affen aus'm Zoo
+2014|Cro|Bad Chick
+2014|Kontra K|Wölfe
+2014|Marteria|OMG!
+2014|J. Cole|No Role Modelz
+2015|Drake|Hotline Bling
+2015|Wiz Khalifa|See You Again
+2015|Kendrick Lamar|Alright
+2015|G-Eazy|Me, Myself & I
+2015|K.I.Z|Hurra die Welt geht unter
+2015|Sido|Astronaut
+2015|Deichkind|So'ne Musik
+2015|Alligatoah|Du bist schön
+2015|Kontra K|Erfolg ist kein Glück
+2015|KC Rebell|Bist du real
+2015|K.I.Z|Boom Boom Boom
+2015|Die Orsons|Schwung in die Kiste
+2016|Drake|One Dance
+2016|Beginner|Ahnma
+2016|Bonez MC|Palmen aus Plastik
+2016|Bonez MC|Ohne mein Team
+2016|Bonez MC|Mörder
+2016|Bonez MC|An ihnen vorbei
+2016|257ers|Holz
+2016|Miami Yacine|Kokaina
+2016|257ers|Holland
+2016|Travis Scott|goosebumps
+2016|Migos|Bad and Boujee
+2017|Kendrick Lamar|HUMBLE.
+2017|Post Malone|rockstar
+2017|Lil Uzi Vert|XO Tour Llif3
+2017|French Montana|Unforgettable
+2017|Bausa|Was du Liebe nennst
+2017|Cro|Unendlichkeit
+2017|SXTN|Von Party zu Party
+2017|SXTN|Bongzimmer
+2017|Nimo|Heute mit mir
+2017|RAF Camora|Andere Liga
+2017|RAF Camora|Primo
+2017|Kay One|Senorita
+2017|Trettmann|Knöcheltief
+2018|Drake|God's Plan
+2018|Childish Gambino|This Is America
+2018|Travis Scott|SICKO MODE
+2018|Drake|In My Feelings
+2018|Cardi B|I Like It
+2018|Juice WRLD|Lucid Dreams
+2018|Olexesh|Magisch
+2018|Capital Bra|One Night Stand
+2018|Capital Bra|Neymar
+2018|Bonez MC|500 PS
+2018|Mero|Baller los
+2018|Bonez MC|Kokain
+2018|Summer Cem|Tamam Tamam
+2018|RIN|Dior 2001
+2018|Summer Cem|Casanova
+2018|Die Fantastischen Vier|Zusammen
+2018|KitschKrieg|Standard
+2018|Bonez MC|Nummer unterdrückt
+2018|Samra|Cataleya
+2018|Bonez MC|Risiko
+2018|Capital Bra|Berlin lebt
+2018|Capital Bra|5 Songs in einer Nacht
+2018|Luciano|Meer
+2018|Capital Bra|Benzema
+2018|Loredana|Sonnenbrille
+2018|Loredana|Bonnie & Clyde
+2018|XXXTENTACION|SAD!
+2019|Roddy Ricch|The Box
+2019|Arizona Zervas|ROXANNE
+2019|Apache 207|Roller
+2019|Capital Bra|Cherry Lady
+2019|Juju|Vermissen
+2019|Sido|Tausend Tattoos
+2019|Shirin David|Gib ihm
+2019|Samra|Wieder Lila
+2019|KUMMER|9010
+2019|Capital Bra|Tilidin
+2019|Apache 207|200 km/h
+2019|Kontra K|Letzte Träne
+2019|Apache 207|Kein Problem
+2019|Mero|Wolke 10
+2019|Sido|Leben vor dem Tod
+2019|Shindy|Affalterbach
+2019|Apache 207|Wieso tust du dir das an?
+2019|Capital Bra|Prinzessa
+2019|Mero|Olabilir
+2019|Lil Tecca|Ransom
+2020|Cardi B|WAP
+2020|24kGoldn|Mood
+2020|Megan Thee Stallion|Savage
+2020|Apache 207|Bläulich
+2020|Apache 207|Fame
+2020|Pashanim|Airwaves
+2020|Juju|Kein Wort
+2020|Bonez MC|Roadrunner
+2020|Shirin David|90-60-111
+2020|Bonez MC|Big Body Benz
+2020|Pop Smoke|What You Know Bout Love
+2021|Lil Nas X|INDUSTRY BABY
+2021|KUMMER|Der letzte Song (Alles wird gut)
+2021|Shirin David|Ich darf das
+2021|Pashanim|Sommergewitter
+2021|RAF Camora|Blaues Licht
+2021|Shirin David|Lieben wir
+2021|Apache 207|Angst
+2021|Apache 207|Vodka
+2021|Katja Krasavice|Highway
+2022|Metro Boomin|Creepin'
+2022|Nina Chuba|Wildberry Lillet
+2022|Luciano|Bamba
+2022|Miksu / Macloud|Nachts wach
+2022|Miksu / Macloud|Sehnsucht
+2022|Ski Aggu|Party Sahne
+2022|t-low|We Made It
+2022|Central Cee|Doja
+2023|Doja Cat|Paint the Town Red
+2023|Jack Harlow|Lovin On Me
+2023|Ski Aggu|Friesenjung
+2023|Nina Chuba|Mangos mit Chili
+2023|Shirin David|Lächel doch mal
+2023|Pashanim|Ms. Jackson
+2023|Apache 207|Breaking Your Heart
+2023|Apache 207|Neunzig
+2023|Ski Aggu|Mietfrei
+2023|Travis Scott|FE!N
+2023|Dave|Sprinter
+2024|Kendrick Lamar|Not Like Us
+2024|Kendrick Lamar|luther
+2024|Tommy Richman|MILLION DOLLAR BABY
+2024|Eminem|Houdini
+2024|Shirin David|Bauch Beine Po
+2025|Doechii|Anxiety`,
 };
 
 const SONGS = Object.entries(SONG_LISTS).flatMap(([list, text]) =>

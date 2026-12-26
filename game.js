@@ -5,7 +5,7 @@ const game = $('game');
 
 /* ---------- Start ---------- */
 
-let setup = store.get('setup', { players: [], mode: 'turns', lists: ['int', 'de'] });
+let setup = store.get('setup', { players: [], mode: 'turns', lists: ['int', 'de', 'rap'] });
 let state = null;
 
 function show(id) {
