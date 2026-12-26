@@ -19,6 +19,8 @@ In der Online-Version (`online.html`) erstellt einer ein Spiel, die anderen tret
 - **Früher oder später:** Reihum tippt einer, ob das Lied früher oder später als das davor erschien, mit Topf wie oben.
 - **Alle gleichzeitig:** Alle sortieren dasselbe Lied in eine gemeinsame Reihe ein. Jeder, der falsch liegt, trinkt.
 
+Der Gastgeber kann jederzeit eingreifen: „Runde beenden“ löst sofort auf (wer noch nicht getippt hat, trinkt), „Überspringen“ gibt ohne Trinken an den Nächsten weiter, „Spiel beenden“ führt alle zurück in die Lobby.
+
 Dafür braucht es ein kostenloses Firebase-Projekt, siehe [FIREBASE.md](FIREBASE.md).
 
 ## Starten

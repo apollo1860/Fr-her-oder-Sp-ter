@@ -77,7 +77,7 @@ $('create').onclick = () => {
 
 for (const button of document.querySelectorAll('.leave')) {
   button.onclick = async () => {
-    // Der Gastgeber beendet erst die Runde, in der Lobby dann das ganze Spiel.
+    // Der Gastgeber führt erst alle zurück in die Lobby, dort schließt er den Raum.
     if (isHost() && data.state.phase !== 'lobby') { host.stop(); return; }
     store.set('online', null);
     const hosting = isHost();
@@ -167,6 +167,7 @@ const host = (() => {
     load(next);
   }
 
+  // Auch vorzeitig durch den Gastgeber: Wer noch nicht getippt hat, trinkt.
   function reveal() {
     const { state } = data;
     if (!mySecret() || revealed === state.round) return;
@@ -176,9 +177,8 @@ const host = (() => {
     if (state.mode !== 'line') upcoming = getDeck().preload(options(next));
   }
 
-  // Abwesenden oder trödelnden Spieler überspringen, das Lied bleibt.
+  // Der Nächste ist dran, niemand trinkt, das Lied bleibt.
   function skip() {
-    if (data.state.mode === 'all') { reveal(); return; }
     if (mySecret()) upcoming = Promise.resolve(secret.song);
     nextRound();
   }
@@ -221,7 +221,7 @@ const host = (() => {
     if (data.state.phase === 'guess') otherSong();
   };
 
-  return { start, nextRound, otherSong, skip, stop, check, get failed() { return loading < 0; } };
+  return { start, nextRound, otherSong, reveal, skip, stop, check, get failed() { return loading < 0; } };
 })();
 
 audio.onplaying = () => { if (data) { $('record').classList.add('playing'); render(); } };
@@ -229,6 +229,7 @@ audio.onpause = audio.onended = () => { $('record').classList.remove('playing');
 $('record').onclick = () => { if (audio.src) audio.paused ? audio.play().catch(() => {}) : audio.pause(); };
 $('next').onclick = () => (data.state.winner ? host.stop() : host.nextRound());
 $('other-song').onclick = () => host.otherSong();
+$('end-round').onclick = () => host.reveal();
 $('skip').onclick = () => host.skip();
 
 $('host-form').onsubmit = (e) => {
@@ -270,7 +271,7 @@ function update(room) {
 function render() {
   const { state } = data;
   for (const button of document.querySelectorAll('.leave')) {
-    button.textContent = !isHost() ? 'Verlassen' : state.phase === 'lobby' ? 'Spiel schließen' : 'Runde beenden';
+    button.textContent = !isHost() ? 'Verlassen' : state.phase === 'lobby' ? 'Spiel schließen' : 'Spiel beenden';
   }
   if (state.phase === 'lobby') { renderLobby(); show('lobby'); } else { renderPlay(); show('play'); }
 }
@@ -319,8 +320,8 @@ function renderPlay() {
   $('next').textContent = state.winner ? 'Zurück zur Lobby' : 'Nächstes Lied';
   $('host-tools').hidden = !guessing || !isHost();
   $('other-song').textContent = host.failed ? 'Nochmal versuchen' : 'Anderes Lied';
-  $('skip').hidden = !state.ready;
-  $('skip').textContent = state.mode === 'all' ? 'Jetzt auflösen' : 'Spieler überspringen';
+  $('end-round').hidden = !state.ready;
+  $('skip').hidden = !state.ready || state.mode === 'all';
 
   if (state.phase === 'result' && state.drinks?.[me] && buzzed !== state.round) {
     buzzed = state.round;
@@ -363,9 +364,10 @@ function verdict(state) {
     if (state.restart) text += ' Die Reihe ist voll, eine neue beginnt.';
   } else {
     const me = state.turn === Net.uid;
+    const wrong = Rules.answerOf(state, data.answers, state.turn) === null ? 'Nicht getippt!' : 'Falsch!';
     const amount = sips(state.drinks?.[state.turn] || 0);
     text = !losers.length ? (me ? 'Richtig!' : `${nameOf(state.turn)} liegt richtig!`)
-      : me ? `Falsch! Du trinkst ${amount}.` : `Falsch! ${nameOf(state.turn)} trinkt ${amount}.`;
+      : me ? `${wrong} Du trinkst ${amount}.` : `${wrong} ${nameOf(state.turn)} trinkt ${amount}.`;
   }
   return text;
 }
