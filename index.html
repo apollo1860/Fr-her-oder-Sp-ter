@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Früher oder Später</title>
+<meta name="description" content="Das Musik-Trinkspiel: Ist das Lied, das gerade läuft, früher oder später erschienen als das davor?">
+<meta name="theme-color" content="#2a1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Früher/Später">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="setup" class="screen">
+  <header class="poster">
+    <h1><span>Früher</span> <small>oder</small> <span>Später</span></h1>
+    <div class="record" aria-hidden="true"><div class="label">oder</div></div>
+  </header>
+  <form id="setup-form">
+    <button type="button" id="resume" class="big" hidden>Weiterspielen</button>
+
+    <fieldset>
+      <legend>Wer spielt mit?</legend>
+      <ul id="players"></ul>
+      <div class="add">
+        <input id="player-name" placeholder="Name" aria-label="Name" maxlength="16" autocomplete="off" enterkeyhint="done">
+        <button type="button" id="add-player">Dazu</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Wie spielt ihr?</legend>
+      <label class="choice"><input type="radio" name="mode" value="turns" checked>
+        <span><b>Reihum</b> Einer tippt. Jeder richtige Tipp legt einen Schluck in den Topf, wer falsch liegt, trinkt ihn leer.</span></label>
+      <label class="choice"><input type="radio" name="mode" value="all">
+        <span><b>Alle tippen</b> Jeder tippt bei jedem Lied. Wer falsch liegt, trinkt einen Schluck.</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Welche Musik?</legend>
+      <label class="choice"><input type="checkbox" name="list" value="int" checked><span><b>International</b> <i id="count-int"></i></span></label>
+      <label class="choice"><input type="checkbox" name="list" value="de" checked><span><b>Deutschsprachig</b> <i id="count-de"></i></span></label>
+    </fieldset>
+
+    <p id="setup-error" role="alert"></p>
+    <button class="big" id="start">Los geht’s</button>
+  </form>
+</section>
+
+<section id="game" class="screen" hidden>
+  <header class="top">
+    <div class="bar">
+      <p id="turn"></p>
+      <button type="button" id="quit">Beenden</button>
+    </div>
+    <div id="previous">
+      <img id="prev-cover" alt="">
+      <div>
+        <p class="hint">Das Lied davor</p>
+        <p id="prev-year"></p>
+        <p id="prev-song"></p>
+      </div>
+    </div>
+    <p id="pot"></p>
+  </header>
+
+  <div id="stage">
+    <button type="button" id="earlier" class="side">Früher</button>
+    <button type="button" id="later" class="side">Später</button>
+
+    <div id="center">
+      <button type="button" id="record" class="record" aria-label="Lied abspielen oder anhalten">
+        <img id="cover" alt=""><span class="label" id="label">?</span>
+      </button>
+      <p id="status" role="status"></p>
+      <div id="reveal" aria-live="polite">
+        <p id="year"></p>
+        <p id="song"></p>
+        <p id="verdict"></p>
+      </div>
+      <div id="votes"></div>
+      <button type="button" id="next" class="big">Nächstes Lied</button>
+      <button type="button" id="skip">Anderes Lied</button>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="screen" hidden>
+  <h2>Feierabend</h2>
+  <ol id="scores"></ol>
+  <button type="button" class="big" id="again">Neue Runde</button>
+  <button type="button" id="continue">Doch weiterspielen</button>
+</section>
+
+<audio id="audio" preload="auto"></audio>
+
+<script src="songs.js"></script>
+<script src="previews.js"></script>
+<script src="music.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
