@@ -28,16 +28,16 @@ const createMusic = (request) => {
   const withoutBrackets = (text) => plain(plain(text).replace(/[([].*?[)\]]/g, ' '));
 
   // Cover-Versionen, Livemitschnitte und Neuaufnahmen würden das Jahr verfälschen.
-  const WRONG_VERSION = /karaoke|tribute|made famous|originally performed|in the style of|im original von|cover ?version|\blive\b|remix|\brmx\b|\bmix\b|club edit|instrumental|acoustic|akustik|unplugged|re ?record|neuaufnahme|neueinspielung|neue version|new version|taylors version|kinderversion|sped up|speed version|slowed|8 bit|\bdemo\b|medley|orchest|symphon|woodstock|a cappella|\b(19|20)\d\d version/;
+  const WRONG_VERSION = /karaoke|tribute|made famous|originally performed|in the style of|im original von|cover ?version|\blive\b|remix|\brmx\b|\bmix\b|club edit|instrumental|acoustic|akustik|unplugged|re ?record|neuaufnahme|neueinspielung|neue version|new version|taylors version|kinderversion|sped up|speed version|slowed|8 bit|\bdemo\b|medley|orchest|symphon|woodstock|a cappella|rework|megamix|inferno version|refreshed|klassik|prolog|\((19|20)\d\d\)|\b(19|20)\d\d version/;
 
   function pick(song, results) {
     const title = withoutBrackets(song.title);
     const artist = plain(song.artist).replace(/^the /, '');
     const matches = results.filter((r) => {
-      const extra = `${plain(r.title)} ${plain(r.album)}`
-        .replaceAll(plain(song.title), ' ').replace(/(radio|original|single|7) mix/g, ' ');
+      const extra = `${plain(r.title)} ${plain(r.album)} ${plain(r.artist)}`
+        .replaceAll(plain(song.title), ' ').replaceAll(artist, ' ').replaceAll(song.year, ' ').replace(/(radio|original|single|7) mix/g, ' ');
       const found = withoutBrackets(r.title);
-      return r.preview && !WRONG_VERSION.test(extra) && plain(r.artist).includes(artist)
+      return r.preview && !WRONG_VERSION.test(extra) && ` ${plain(r.artist).replace(/[()[\]]/g, ' ')} `.includes(` ${artist} `)
         && (found === title || found.startsWith(`${title} `));
     });
     // Am liebsten die Fassung ohne jeden Zusatz im Titel.
