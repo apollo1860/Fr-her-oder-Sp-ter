@@ -11,6 +11,16 @@ Das erste Lied ist das Startlied, sein Jahr wird sofort gezeigt. Danach gibt es 
 
 Zwei Lieder hintereinander haben nie dasselbe Jahr. Schon gespielte Lieder kommen erst wieder, wenn alle dran waren.
 
+## Jeder am eigenen Handy
+
+In der Online-Version (`online.html`) erstellt einer ein Spiel, die anderen treten mit einem vierstelligen Code bei. Die Musik läuft beim Gastgeber. Zur Wahl stehen:
+
+- **Eigene Reihe:** Reihum sortiert jeder ein Lied in seine eigene Jahresreihe ein. Wer falsch liegt, trinkt. Wer zuerst 10 Lieder hat, gewinnt.
+- **Früher oder später:** Reihum tippt einer, ob das Lied früher oder später als das davor erschien, mit Topf wie oben.
+- **Alle gleichzeitig:** Alle sortieren dasselbe Lied in eine gemeinsame Reihe ein. Jeder, der falsch liegt, trinkt.
+
+Dafür braucht es ein kostenloses Firebase-Projekt, siehe [FIREBASE.md](FIREBASE.md).
+
 ## Starten
 
 `index.html` im Browser öffnen genügt. Fürs Handy lässt sich das Repo über GitHub Pages veröffentlichen (Settings → Pages → Deploy from a branch). Das Spiel braucht Internet für die Musik, aber kein Konto.

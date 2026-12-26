@@ -3,31 +3,6 @@ const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 const game = $('game');
 
-const store = {
-  get(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(`fos-${key}`)) ?? fallback; } catch { return fallback; }
-  },
-  set(key, value) {
-    try { localStorage.setItem(`fos-${key}`, JSON.stringify(value)); } catch { /* privater Modus */ }
-  },
-};
-
-const sips = (n) => (n === 1 ? '1 Schluck' : `${n} Schlucke`);
-const names = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} und ${list.at(-1)}`);
-
-// Strichliste wie auf dem Bierdeckel: vier Striche, der fünfte quer.
-function tally(n) {
-  let lines = '';
-  for (let i = 0; i < n; i++) {
-    const x = Math.floor(i / 5) * 48 + 6;
-    lines += i % 5 === 4
-      ? `<path d="M${x - 5} 25L${x + 32} 5"/>`
-      : `<path d="M${x + (i % 5) * 9} 3l-1 24"/>`;
-  }
-  const width = Math.floor(n / 5) * 48 + (n % 5) * 9 + 1;
-  return n ? `<svg viewBox="0 0 ${width} 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">${lines}</svg>` : '';
-}
-
 /* ---------- Start ---------- */
 
 let setup = store.get('setup', { players: [], mode: 'turns', lists: ['int', 'de'] });
@@ -97,47 +72,9 @@ $('setup-form').onsubmit = (e) => {
 
 $('resume').onclick = () => begin(store.get('game', null));
 
-/* ---------- Liedauswahl ---------- */
-
-// Gespielte Lieder bleiben gemerkt, damit auch der nächste Abend neue bringt.
-let played = new Set(store.get('played', []));
-let broken = new Set();
-
-function draw(previous) {
-  const pool = SONGS.filter((s) => state.lists.includes(s.list) && !broken.has(s.id)
-    && s.year !== previous?.year);
-  if (!pool.length) return null;
-  let fresh = pool.filter((s) => !played.has(s.id));
-  if (!fresh.length) {
-    played = new Set(previous ? [previous.id] : []);
-    fresh = pool;
-  }
-  if (previous) {
-    // Münzwurf statt reinem Zufall: Sonst wäre nach einem alten Lied fast immer
-    // „später“ richtig und man müsste die Musik gar nicht kennen.
-    const earlier = Math.random() < 0.5;
-    const side = fresh.filter((s) => (s.year < previous.year) === earlier);
-    if (side.length) fresh = side;
-    const near = fresh.filter((s) => Math.abs(s.year - previous.year) <= 20);
-    if (near.length) fresh = near;
-  }
-  return fresh[Math.floor(Math.random() * fresh.length)];
-}
-
-// Sucht ein Lied, zu dem es wirklich einen Ausschnitt gibt.
-async function prepare(previous) {
-  for (let i = 0; i < 12; i++) {
-    const song = draw(previous);
-    if (!song) break;
-    const media = await Music.find(song);
-    if (media) return { ...song, ...media };
-    broken.add(song.id);
-  }
-  throw new Error('nothing found');
-}
-
 /* ---------- Spielablauf ---------- */
 
+let deck = null;
 let current = null;
 let upcoming = null; // Promise des nächsten Lieds, wird während der Runde geladen
 let votes = {};
@@ -146,25 +83,18 @@ let retried = false;
 
 function begin(saved) {
   state = saved;
+  deck = createDeck(state.lists);
   current = null;
   upcoming = null;
-  // Safari erlaubt spätere Wiedergabe nur, wenn das Audio-Element schon beim Tippen startet.
-  audio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-  audio.play().catch(() => {});
+  unlockAudio(audio);
   show('game');
   nextSong();
-}
-
-function preload(previous) {
-  const promise = prepare(previous);
-  promise.catch(() => {}); // Fehler wird erst beim Benutzen angezeigt
-  return promise;
 }
 
 async function nextSong() {
   const id = ++round;
   audio.pause();
-  const loading = upcoming || preload(state.previous);
+  const loading = upcoming || deck.preload({ previous: state.previous });
   upcoming = null;
   current = null;
   votes = {};
@@ -181,8 +111,7 @@ async function nextSong() {
     $('skip').textContent = 'Nochmal versuchen';
     return;
   }
-  played.add(current.id);
-  store.set('played', [...played]);
+  deck.markPlayed(current);
   $('status').textContent = '';
   audio.src = current.preview;
   play();
@@ -213,7 +142,7 @@ audio.onerror = async () => {
       return;
     }
   }
-  broken.add(current.id);
+  deck.markBroken(current);
   if (game.dataset.phase === 'guess') nextSong();
   else $('status').textContent = 'Das Lied lässt sich nicht abspielen.';
 };
@@ -269,7 +198,7 @@ function reveal(answer, verdict = 'Merkt euch das Jahr. Beim nächsten Lied wird
   const { id, year, title, artist, cover } = current;
   state.previous = { id, year, title, artist, cover };
   store.set('game', state);
-  upcoming = preload(state.previous);
+  upcoming = deck.preload({ previous: state.previous });
 }
 
 $('next').onclick = nextSong;
@@ -347,5 +276,6 @@ $('quit').onclick = () => {
 $('continue').onclick = () => begin(state);
 $('again').onclick = () => { renderSetup(); show('setup'); };
 
+$('online').hidden = !FIREBASE_CONFIG;
 renderSetup();
 }

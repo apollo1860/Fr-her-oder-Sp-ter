@@ -60,7 +60,7 @@ legend{padding:0 0 10px;font:800 19px/1.2 var(--display)}
 #game{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .top{position:relative;z-index:1;padding:max(12px,env(safe-area-inset-top)) 18px 14px;width:100%;max-width:760px;margin:auto}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
-#turn{font:800 19px/1.2 var(--display);overflow-wrap:anywhere}
+#turn,#who{font:800 19px/1.2 var(--display);overflow-wrap:anywhere}
 #quit{min-height:44px;padding:0 0 0 14px;text-decoration:underline;text-underline-offset:3px}
 #previous{display:flex;gap:16px;align-items:center;margin-top:8px}
 #prev-cover{width:92px;height:92px;border-radius:10px;object-fit:cover;background:var(--vinyl);flex:none}
@@ -145,3 +145,5 @@ h2{font:900 clamp(30px,8.6vw,48px)/1.05 var(--display)}
   [data-phase=result] #record{--size:18vh}#year{font-size:52px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.online{display:block;padding:16px 20px;border-radius:20px;background:var(--late);color:#fff;text-decoration:none}
+.online b{display:block;font:800 17px/1.3 var(--display)}

@@ -28,7 +28,7 @@ const createMusic = (request) => {
   const withoutBrackets = (text) => plain(plain(text).replace(/[([].*?[)\]]/g, ' '));
 
   // Cover-Versionen, Livemitschnitte und Neuaufnahmen würden das Jahr verfälschen.
-  const WRONG_VERSION = /karaoke|tribute|made famous|originally performed|in the style of|im original von|cover ?version|\blive\b|remix|\brmx\b|\bmix\b|club edit|instrumental|acoustic|akustik|unplugged|re ?record|neuaufnahme|neueinspielung|neue version|new version|taylors version|kinderversion|sped up|speed version|slowed|8 bit|\bdemo\b|medley|orchest|symphon|woodstock|a cappella|rework|megamix|inferno version|refreshed|klassik|prolog|\((19|20)\d\d\)|\b(19|20)\d\d version/;
+  const WRONG_VERSION = /karaoke|tribute|made famous|originally performed|in the style of|im original von|cover ?version|\blive\b|remix|\brmx\b|\bmix\b|club edit|instrumental|acoustic|akustik|unplugged|re ?record|neuaufnahme|neueinspielung|neue version|new version|taylors version|kinderversion|sped up|speed version|slowed|8 bit|\bdemo\b|medley|orchestral|philharmon|symphon|woodstock|a cappella|rework|megamix|inferno version|refreshed|klassik|prolog|\((19|20)\d\d\)|\b(19|20)\d\d version/;
 
   function pick(song, results) {
     const title = withoutBrackets(song.title);
