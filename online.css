@@ -36,6 +36,10 @@ h2.small{font-size:19px;margin-bottom:10px}
 #now .record.playing{animation:spin 3.6s linear infinite}
 #info{font-weight:600}
 #info svg{display:block;height:24px;width:auto;margin-top:4px}
+/* Wer dran ist, ist hell */
+#turns{list-style:none;padding:0;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+#turns li{padding:5px 13px;border-radius:16px;box-shadow:inset 0 0 0 1.5px #fff5;color:#fffc;font-size:15px;line-height:1.4}
+#turns .on{background:var(--cream);color:var(--plum);box-shadow:none;font-weight:700}
 #line{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:16px max(16px,calc(50vw - 300px));background:linear-gradient(#ff9a1f,#e8446b 38%,#8a35c9 70%,#2433e8)}
 #line>:first-child{margin-top:auto}
 #line>:last-child{margin-bottom:auto}

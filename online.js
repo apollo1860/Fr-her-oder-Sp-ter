@@ -364,10 +364,12 @@ function renderPlay() {
   $('play').dataset.view = Rules.single(state.mode) ? 'two' : 'line';
   $('play').dataset.phase = state.phase;
   $('who').textContent = !guessing ? 'Auflösung'
-    : Rules.together(state.mode) ? (state.mode === 'all' ? 'Alle sortieren ein' : 'Alle tippen')
+    : Rules.together(state.mode) ? 'Alle sind dran'
     : mine ? 'Du bist dran' : `${nameOf(state.turn)} ist dran`;
   $('record').hidden = !isHost();
   $('info').innerHTML = info(state, players, answers, guessing, mine, answered);
+
+  renderTurns(state, players, answers);
 
   const chosen = guessing && mine ? answered ?? picked?.slot : null;
   drawLine(state, canPick, chosen);
@@ -386,6 +388,25 @@ function renderPlay() {
     buzzed = state.round;
     navigator.vibrate?.(300);
   }
+}
+
+// Alle Namen in Spielreihenfolge. Hell ist, wer dran ist. Tippen alle gleichzeitig,
+// zeigt ein Haken, wer schon fertig ist.
+function renderTurns(state, players, answers) {
+  const all = Rules.together(state.mode);
+  const active = Rules.guessers(state, players);
+  const shown = Rules.byJoined(players).filter((id) => players[id].online || active.includes(id));
+  $('turns').hidden = state.phase !== 'guess';
+  $('turns').setAttribute('aria-label', all ? 'Wer noch tippen muss' : 'Reihenfolge');
+  $('turns').replaceChildren(...shown.map((id) => {
+    const done = all && Rules.answerOf(state, answers, id) !== null;
+    const on = active.includes(id) && !done;
+    const li = document.createElement('li');
+    li.classList.toggle('on', on);
+    if (on && !all) li.setAttribute('aria-current', 'true');
+    li.textContent = (id === Net.uid ? 'Du' : nameOf(id)) + (!all ? '' : done ? ' ✓' : ' …');
+    return li;
+  }));
 }
 
 // Liefert HTML, Namen werden deshalb maskiert.
@@ -408,7 +429,8 @@ function info(state, players, answers, guessing, mine, answered) {
     const count = `${Rules.lineOf(state).length} von ${Rules.GOAL} Liedern`;
     return mine ? `Wo gehört das Lied hin? Du hast ${count}.` : safe(`${nameOf(state.turn)} hat ${count}.`);
   }
-  return state.mode === 'all' ? 'Hör zu: Wo gehört das Lied hin?' : 'Hör zu: Früher oder später als das Lied davor?';
+  if (!mine) return 'Alle tippen gleichzeitig.';
+  return `Du musst noch tippen: ${state.mode === 'all' ? 'Wo gehört das Lied hin?' : 'Früher oder später als das Lied davor?'}`;
 }
 
 function verdict(state) {
