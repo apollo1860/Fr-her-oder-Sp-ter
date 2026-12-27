@@ -111,6 +111,7 @@ const FirebaseNet = (() => {
     connect, create, join, watch, leave, close,
     get uid() { return uid; },
     setState: (state) => room.child('state').set(state),
+    rename: (name) => room.child(`players/${uid}/name`).set(name),
     setBot: (id, player) => room.child(`players/${id}`).set(player), // null entfernt ihn
     answer: (round, slot, id = uid) => room.child(`answers/${id}`).set({ round, slot }),
   };
@@ -142,6 +143,7 @@ const LocalNet = (() => {
     watch: (code, fn) => { callback = fn; emit(); },
     close: async () => { callback = () => {}; room = null; },
     setState: async (state) => { if (room) { room.state = state; emit(); } },
+    rename: (name) => put('players', uid, { ...room.players[uid], name }),
     setBot: (id, player) => put('players', id, player),
     answer: (round, slot, id = uid) => put('answers', id, { round, slot }),
   };

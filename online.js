@@ -55,10 +55,13 @@ async function join(code, name) {
   open(code, name);
 }
 
+const NO_NAME = 'Du'; // steht im Spiel gegen Bots, wenn kein Name eingetragen ist
+
 function open(code, name) {
   session = { code, name };
   if (!Net.local) store.set('online', session);
-  store.set('name', name);
+  if (name !== NO_NAME) store.set('name', name);
+  $('rename').hidden = true;
   Net.watch(code, update);
   keepAwake();
 }
@@ -84,7 +87,7 @@ $('create').onclick = () => {
 };
 
 $('solo').onclick = async () => {
-  const name = $('name').value.trim() || 'Du';
+  const name = $('name').value.trim() || NO_NAME;
   Net = LocalNet;
   open(await Net.create(name, Rules.newGame('line')), name);
   addBot();
@@ -338,19 +341,54 @@ function renderLobby() {
     li.children[0].textContent = players[id].name + (id === data.host && !Net.local ? ' (Gastgeber)' : '');
     li.children[1].textContent = !players[id].online ? 'gerade nicht da'
       : stat ? `${sips(stat.sips)}, ${stat.right} von ${stat.total} richtig` : '';
-    if (players[id].bot && isHost()) {
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.textContent = 'Entfernen';
-      remove.setAttribute('aria-label', `${players[id].name} entfernen`);
-      remove.onclick = () => Net.setBot(id, null);
-      li.append(remove);
-    }
+    const action = (text, label, onclick) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = text;
+      button.setAttribute('aria-label', label);
+      button.onclick = onclick;
+      li.append(button);
+    };
+    if (id === Net.uid) action('Name ändern', 'Deinen Namen ändern', startRename);
+    if (players[id].bot && isHost()) action('Entfernen', `${players[id].name} entfernen`, () => Net.setBot(id, null));
     return li;
   }));
   $('host-form').hidden = !isHost();
   $('lobby-wait').textContent = isHost() ? '' : `Gleich geht’s los. ${nameOf(data.host)} startet das Spiel.`;
 }
+
+function startRename() {
+  $('rename').hidden = !$('rename').hidden;
+  $('rename-error').textContent = '';
+  if ($('rename').hidden) return;
+  $('new-name').value = session.name === NO_NAME ? '' : session.name;
+  $('new-name').focus();
+}
+
+$('rename').onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $('new-name').value.trim();
+  const taken = Object.entries(data.players)
+    .some(([id, p]) => id !== Net.uid && p.name.toLowerCase() === name.toLowerCase());
+  $('rename-error').textContent = !name ? 'Wie heißt du?' : taken ? `${name} ist schon dabei.` : '';
+  if (!name || taken) return;
+  // Sofort merken, sonst käme beim Neuladen der alte Name zurück.
+  const old = session.name;
+  const remember = (value) => {
+    session = { ...session, name: value };
+    if (!Net.local) store.set('online', session);
+    if (value !== NO_NAME) store.set('name', value);
+  };
+  remember(name);
+  $('rename').hidden = true;
+  try {
+    await Net.rename(name);
+  } catch {
+    remember(old);
+    $('rename').hidden = false;
+    $('rename-error').textContent = 'Das hat nicht geklappt. Versuch es nochmal.';
+  }
+};
 
 function renderPlay() {
   const { state, players, answers } = data;
@@ -503,7 +541,8 @@ $('confirm').onclick = () => { if (picked) Net.answer(picked.round, picked.slot)
 /* ---------- Los ---------- */
 
 const invited = new URLSearchParams(location.search).get('code');
-$('name').value = session?.name || store.get('name', '');
+const known = session?.name || store.get('name', '');
+$('name').value = known === NO_NAME ? '' : known;
 if (/^\d{4}$/.test(invited || '')) $('code').value = invited;
 
 if (!FIREBASE_CONFIG) {

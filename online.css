@@ -22,10 +22,16 @@ h2.small{font-size:19px;margin-bottom:10px}
 #lobby-players b{overflow-wrap:anywhere}
 #lobby-players svg{display:block;height:26px;width:auto;max-width:100%;margin-top:8px}
 #lobby-players li{position:relative}
-#lobby-players li:has(button){padding-right:110px}
+#lobby-players li:has(button){padding-right:132px}
 #lobby-players button,#add-bot{min-height:44px;text-decoration:underline;text-underline-offset:3px}
 #lobby-players button{position:absolute;right:18px;top:4px}
 #add-bot{margin-top:6px}
+#rename{gap:6px;margin-top:14px}
+#rename div{display:flex;gap:8px}
+#rename input{flex:1;min-width:0;min-height:52px;padding:0 20px;border:2px solid #fff4;border-radius:26px;background:none}
+#rename button{min-height:52px;padding:0 20px;border-radius:26px;background:var(--late);color:#fff;font-weight:800}
+#rename-error{font-weight:700;color:#ffb9a8}
+#rename-error:empty{display:none}
 #lobby-players .away{opacity:.55}
 
 /* Spiel: die Reihe läuft von früher (oben, orange) nach später (unten, blau) */

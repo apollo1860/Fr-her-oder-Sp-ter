@@ -38,6 +38,11 @@
   <div>
     <h2 class="small">Dabei</h2>
     <ul id="lobby-players"></ul>
+    <form id="rename" hidden>
+      <label for="new-name">Dein Name</label>
+      <div><input id="new-name" maxlength="16" autocomplete="off" required><button>Speichern</button></div>
+      <p id="rename-error" role="alert"></p>
+    </form>
     <button type="button" id="add-bot">Bot dazuholen</button>
   </div>
   <p id="lobby-wait"></p>
